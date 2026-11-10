@@ -16,6 +16,7 @@ Simulador de carreira política no Brasil pós-Constituição de 1988, inspirado
 | [07-origens-e-vida-civil](docs/07-origens-e-vida-civil.md) | Fase 0: origens, portas de entrada, regras e conversão para a política |
 | [08-execucao-autonoma](docs/08-execucao-autonoma.md)       | Como rodar a Trilha A sozinho no Claude Code, com `/goal` por épico    |
 | [09-parametros-v0](docs/09-parametros-v0.md)               | Parâmetros e decisões padrão para a implementação não travar           |
+| [10-guia-editorial](docs/10-guia-editorial.md)             | Guia editorial e checklist de revisão do conteúdo (Trilha B)           |
 
 O `CLAUDE.md` na raiz orienta o Claude Code durante a implementação.
 

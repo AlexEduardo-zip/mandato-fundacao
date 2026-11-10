@@ -73,7 +73,7 @@ Todo conteúdo nasce com `status: "rascunho"`; a revisão humana está na trilha
 | [x] | E2-7 | 20 eventos de carreira: auge e crise | P0 | L |
 | [x] | E2-8 | 20 eventos de carreira: legado, sucessão, reabilitação | P1 | L |
 | [x] | E2-9 | Textos de arquétipos, níveis de legado e finais especiais | P1 | M |
-| [ ] | E2-10 | Guia editorial e checklist de revisão (insumo para a trilha B) | P1 | S |
+| [x] | E2-10 | Guia editorial e checklist de revisão (insumo para a trilha B) | P1 | S |
 | [ ] | E6-10 | Mais 8 origens (advogado, saúde, jornalista, religioso, militar/policial, servidor, herdeiro, criador de conteúdo) | P2 | L |
 
 ## E3 · Cliente CLI (M2)
