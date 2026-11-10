@@ -19,7 +19,7 @@ describe("real content", () => {
   it("passes validation with 17 anchors, 6 origins and the fictional parties", () => {
     const { errors, counts } = validateContent(real(), strict);
     expect(errors).toEqual([]);
-    expect(counts).toEqual({ anchors: 17, events: 28, origins: 6, parties: 6, blocs: 3 });
+    expect(counts).toEqual({ anchors: 17, events: 49, origins: 6, parties: 6, blocs: 3 });
   });
 
   it("keeps every item as a draft", () => {
@@ -79,7 +79,7 @@ describe("real content", () => {
 
 describe("civil events (E2-5)", () => {
   type Ev = { id: string; when: { all?: { origin?: string }[] }; tags: string[] };
-  const events = () => real().events as Ev[];
+  const events = () => (real().events as Ev[]).filter((e) => e.tags.includes("civil"));
   const originOf = (e: Ev) => e.when.all?.find((c) => c.origin)?.origin;
 
   it("has 10 generic events and 3 exclusive ones for each of the 6 origins", () => {
@@ -116,6 +116,48 @@ describe("civil events (E2-5)", () => {
     const text = validateContent(raw, strict).errors.join();
     expect(text).toContain("schedules unknown event");
     expect(text).toContain("exceeds");
+  });
+});
+
+describe("career events of formation and rise (E2-6)", () => {
+  type Ev = {
+    id: string;
+    tags: string[];
+    when?: unknown;
+    scheduledOnly?: boolean;
+  };
+  const career = () =>
+    (real().events as Ev[]).filter(
+      (e) => e.tags.includes("formacao") || e.tags.includes("ascensao"),
+    );
+
+  it("has at least 20 events, all for the political phase", () => {
+    expect(career().length).toBeGreaterThanOrEqual(20);
+    for (const e of career()) {
+      expect(e.tags, e.id).toContain("carreira");
+      expect(JSON.stringify(e.when), e.id).toContain('"phase":"politica"');
+    }
+  });
+
+  it("every scheduled-only consequence is scheduled by some other event", () => {
+    const text = JSON.stringify(real().events);
+    for (const e of career().filter((x) => x.scheduledOnly)) {
+      expect(text, e.id).toContain(`"eventId":"${e.id}"`);
+    }
+  });
+
+  it("feeds the style, legacy and fidelity tags used by the final evaluation", () => {
+    const text = JSON.stringify(career());
+    const tags = [
+      ...Object.keys(defaultConfig.evaluation.styleTags),
+      "legacy_law",
+      "legacy_work",
+      "origin_loyal",
+      "origin_betrayal",
+      "promessa_categoria",
+      "promessa_cumprida",
+    ];
+    for (const t of tags) expect(text, t).toContain(`"addTag":"${t}"`);
   });
 });
 

@@ -4,7 +4,7 @@ import { validateContent } from "./validate.js";
 const { errors, counts } = validateContent(loadRawContent(), {
   expectedAnchors: 17,
   expectedOrigins: 6,
-  minEvents: 28,
+  minEvents: 49,
 });
 
 if (errors.length > 0) {

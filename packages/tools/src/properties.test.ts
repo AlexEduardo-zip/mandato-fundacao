@@ -20,49 +20,57 @@ const RUNS = 120;
 
 const inRange = (v: number) => Number.isFinite(v) && v >= 0 && v <= 100;
 
-/** Throws a readable message when the state breaks a game invariant. */
-function checkInvariants(state: GameState, startAgeGap: number): void {
+/** Readable list of the game invariants the state breaks (empty when valid). */
+function invariantErrors(state: GameState, startAgeGap: number): string[] {
   const { player, world } = state;
-  for (const a of ATTR_IDS) expect(inRange(player.attributes[a]), `attribute ${a}`).toBe(true);
-  for (const r of RESOURCE_IDS) expect(inRange(player.resources[r]), `resource ${r}`).toBe(true);
-  for (const k of WORLD_KEYS) expect(inRange(world[k]), `world ${k}`).toBe(true);
-  expect(inRange(player.civil.prestige), "prestige").toBe(true);
-  expect(inRange(player.civil.network), "network").toBe(true);
-  expect(inRange(player.hidden.scandalRisk), "scandalRisk").toBe(true);
-  expect(Number.isInteger(player.year) && Number.isInteger(player.age)).toBe(true);
-  expect(player.year - player.age, "age and year advance together").toBe(startAgeGap);
-  expect(Number.isInteger(state.rng) && state.rng >= 0).toBe(true);
+  const errors: string[] = [];
+  const check = (ok: boolean, what: string) => {
+    if (!ok) errors.push(what);
+  };
+  for (const a of ATTR_IDS) check(inRange(player.attributes[a]), `attribute ${a}`);
+  for (const r of RESOURCE_IDS) check(inRange(player.resources[r]), `resource ${r}`);
+  for (const k of WORLD_KEYS) check(inRange(world[k]), `world ${k}`);
+  check(inRange(player.civil.prestige), "prestige");
+  check(inRange(player.civil.network), "network");
+  check(inRange(player.hidden.scandalRisk), "scandalRisk");
+  check(Number.isInteger(player.year) && Number.isInteger(player.age), "integer year and age");
+  check(player.year - player.age === startAgeGap, "age and year advance together");
+  check(Number.isInteger(state.rng) && state.rng >= 0, "rng state");
 
   if (player.office === null) {
-    expect(player.career.termStartYear, "no office, no mandate").toBeNull();
-    expect(player.career.parallel).toEqual([]);
+    check(player.career.termStartYear === null, "no office, no mandate");
+    check(player.career.parallel.length === 0, "no office, no parallel office");
   } else {
     const cfg = defaultConfig.offices[player.office];
-    expect(cfg, `known office ${player.office}`).toBeDefined();
-    expect(player.career.highestRank).toBeGreaterThanOrEqual(cfg?.rank ?? 0);
-    expect(player.career.termStartYear).not.toBeNull();
-    expect(player.phase).toBe("politica");
+    check(cfg !== undefined, `known office ${player.office}`);
+    check(player.career.highestRank >= (cfg?.rank ?? 0), "highest rank covers the office");
+    check(player.career.termStartYear !== null, "office has a mandate");
+    check(player.phase === "politica", "office only in politics");
   }
-  if (player.phase === "politica") expect(player.civil.entryDoor).not.toBeNull();
+  if (player.phase === "politica") check(player.civil.entryDoor !== null, "entered by a door");
   if (player.phase === "civil") {
-    expect(player.office).toBeNull();
-    expect(player.career.highestRank).toBe(0);
+    check(player.office === null, "civil without office");
+    check(player.career.highestRank === 0, "civil without rank");
   }
-  for (const v of Object.values(player.tags)) expect(Number.isFinite(v)).toBe(true);
-  for (const s of player.scheduled) expect(s.dueYear).toBeGreaterThanOrEqual(player.year);
-  if (state.ended) expect(state.pending).toEqual([]);
+  for (const v of Object.values(player.tags)) check(Number.isFinite(v), "finite tags");
+  for (const s of player.scheduled) check(s.dueYear >= player.year, "scheduled in the future");
+  if (state.ended) check(state.pending.length === 0, "ended without pending decisions");
+  return errors;
 }
 
 describe(`property tests over ${RUNS} random runs`, () => {
   it("keeps every state valid after every decision", () => {
     for (let i = 0; i < RUNS; i++) {
       let gap: number | undefined;
+      const broken: string[] = [];
       simulateRun(`prop-${i}`, catalog, {
         onState: (state) => {
           gap ??= state.player.year - state.player.age;
-          checkInvariants(state, gap);
+          const errors = invariantErrors(state, gap);
+          if (errors.length > 0) broken.push(`${state.player.year}: ${errors.join(", ")}`);
         },
       });
+      expect(broken, `prop-${i}`).toEqual([]);
     }
   });
 

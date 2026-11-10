@@ -1,0 +1,2253 @@
+[
+  {
+    "id": "ev_car_primeiro_gabinete",
+    "kind": "career",
+    "title": "Primeiro gabinete",
+    "text": "Você recebe a chave de uma sala com mesa bamba, telefone mudo e uma lista de nomes indicados por todo mundo que ajudou na campanha. O orçamento dá para poucas pessoas. Cada contratação vai dizer à cidade que tipo de mandato começa ali, e cada recusa vai virar comentário no bar da esquina.",
+    "status": "rascunho",
+    "tags": ["carreira", "formacao", "gabinete", "equipe"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "office": ["vereador", "prefeito", "deputado"]
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "tecnicos",
+        "label": "Contratar gente técnica por currículo",
+        "outcomes": [
+          {
+            "chance": 3,
+            "text": "O gabinete funciona e os pareceres chegam no prazo.",
+            "effects": [
+              {
+                "add": "management",
+                "value": 4
+              },
+              {
+                "addTag": "style_technocrat"
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "Funciona, mas os cabos eleitorais se sentem esquecidos.",
+            "effects": [
+              {
+                "add": "management",
+                "value": 3
+              },
+              {
+                "add": "base",
+                "value": -3
+              },
+              {
+                "addTag": "style_technocrat"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cabos",
+        "label": "Acomodar quem trabalhou na campanha",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A base agradece e a lealdade aumenta, junto com os boatos.",
+            "effects": [
+              {
+                "add": "base",
+                "value": 4
+              },
+              {
+                "add": "capital",
+                "value": 3
+              },
+              {
+                "add": "scandalRisk",
+                "value": 3
+              },
+              {
+                "addTag": "style_pragmatic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "origem",
+        "label": "Chamar antigos companheiros da sua origem",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A categoria se vê representada dentro do gabinete.",
+            "effects": [
+              {
+                "add": "base",
+                "value": 3
+              },
+              {
+                "add": "prestige",
+                "value": 2
+              },
+              {
+                "addTag": "origin_loyal"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_emenda_bairro",
+    "kind": "career",
+    "title": "Emenda para o bairro",
+    "text": "Chega a hora de indicar a primeira emenda ao orçamento municipal. O bairro que te deu mais votos quer asfalto na rua principal. O posto de saúde do outro lado da cidade, onde você quase não teve voto, está sem médico há meses. O secretário de Obras sugere que, com jeitinho, dá para pensar no futuro.",
+    "status": "rascunho",
+    "tags": ["carreira", "formacao", "orcamento", "emenda"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "office": ["vereador"]
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "asfalto",
+        "label": "Asfaltar a rua do reduto",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A inauguração tem fita, banda e foto no jornal do bairro.",
+            "effects": [
+              {
+                "add": "base",
+                "value": 6
+              },
+              {
+                "add": "media",
+                "value": 2
+              },
+              {
+                "addTag": "style_populist"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "posto",
+        "label": "Reforçar o posto de saúde",
+        "outcomes": [
+          {
+            "chance": 3,
+            "text": "O atendimento melhora e gente que nunca votou em você passa a ouvir seu nome.",
+            "effects": [
+              {
+                "add": "base",
+                "value": 2
+              },
+              {
+                "add": "integrity",
+                "value": 2
+              },
+              {
+                "addTag": "legacy_work"
+              },
+              {
+                "addTag": "style_reformer"
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "O reduto se sente traído e cobra na feira.",
+            "effects": [
+              {
+                "add": "base",
+                "value": -3
+              },
+              {
+                "addTag": "legacy_work"
+              },
+              {
+                "addTag": "style_reformer"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "negociar",
+        "label": "Trocar a emenda por apoio do prefeito",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O prefeito passa a atender seus telefonemas no primeiro toque.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 6
+              },
+              {
+                "add": "integrity",
+                "value": -2
+              },
+              {
+                "addTag": "style_pragmatic"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_padrinho",
+    "kind": "career",
+    "title": "Um padrinho político",
+    "text": "Um veterano da política local, dono de três rádios e de um sobrenome que abre portas, convida você para um almoço demorado. Elogia sua garra, lembra dos tempos dele e oferece apoio para os próximos passos. Pede pouco, diz ele: lealdade, discrição e um telefonema de vez em quando antes das votações importantes.",
+    "status": "rascunho",
+    "tags": ["carreira", "formacao", "padrinho", "alianca"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "not": {
+            "hasTag": "padrinho"
+          }
+        },
+        {
+          "not": {
+            "office": ["senador", "governador", "presidente"]
+          }
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "aceitar",
+        "label": "Aceitar a proteção",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Portas se abrem, verbas aparecem e o telefone dele passa a tocar no seu bolso.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 8
+              },
+              {
+                "add": "money",
+                "value": 5
+              },
+              {
+                "add": "media",
+                "value": 2
+              },
+              {
+                "addTag": "padrinho"
+              },
+              {
+                "schedule": {
+                  "eventId": "ev_car_padrinho_cobra",
+                  "delayYears": 2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "recusar",
+        "label": "Agradecer e seguir sozinho",
+        "outcomes": [
+          {
+            "chance": 2,
+            "text": "Você perde atalhos, mas ganha fama de independente.",
+            "effects": [
+              {
+                "add": "integrity",
+                "value": 3
+              },
+              {
+                "add": "capital",
+                "value": -2
+              },
+              {
+                "add": "resilience",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "O veterano não gosta de ouvir não e comenta isso nas rádios dele.",
+            "effects": [
+              {
+                "add": "integrity",
+                "value": 3
+              },
+              {
+                "add": "media",
+                "value": -4
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_padrinho_cobra",
+    "kind": "career",
+    "title": "O padrinho cobra a conta",
+    "text": "O telefone toca às sete da manhã de um dia de votação. Do outro lado, a voz conhecida do seu padrinho político explica, sem pressa, como você vai votar hoje. O projeto beneficia um amigo dele e prejudica gente que confiou em você. Ele lembra, quase com carinho, quem pagou os santinhos da última campanha.",
+    "status": "rascunho",
+    "tags": ["carreira", "formacao", "padrinho", "lealdade"],
+    "when": {
+      "phase": "politica"
+    },
+    "scheduledOnly": true,
+    "choices": [
+      {
+        "id": "obedecer",
+        "label": "Votar como ele pede",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O padrinho fica satisfeito e a sua consciência fica de plantão.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 4
+              },
+              {
+                "add": "money",
+                "value": 3
+              },
+              {
+                "add": "integrity",
+                "value": -4
+              },
+              {
+                "add": "scandalRisk",
+                "value": 4
+              },
+              {
+                "addTag": "style_pragmatic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "romper",
+        "label": "Romper em plenário",
+        "outcomes": [
+          {
+            "chance": 2,
+            "text": "O discurso viraliza e você vira símbolo de independência.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 6
+              },
+              {
+                "add": "integrity",
+                "value": 4
+              },
+              {
+                "add": "capital",
+                "value": -6
+              },
+              {
+                "addTag": "style_reformer"
+              },
+              {
+                "removeTag": "padrinho"
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "Ninguém repara no gesto, mas o padrinho repara, e corta o apoio.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": -8
+              },
+              {
+                "add": "money",
+                "value": -4
+              },
+              {
+                "add": "integrity",
+                "value": 3
+              },
+              {
+                "removeTag": "padrinho"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_cpi_municipal",
+    "kind": "career",
+    "title": "CPI na Câmara Municipal",
+    "text": "Uma denúncia sobre o contrato de coleta de lixo chega à Câmara. A oposição quer abrir uma comissão de inquérito e falta uma assinatura: a sua. O líder do governo passa no seu gabinete e comenta, de passagem, que uma diretoria na autarquia de trânsito está vaga e precisa de alguém de confiança.",
+    "status": "rascunho",
+    "tags": ["carreira", "formacao", "cpi", "fiscalizacao"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "office": ["vereador"]
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "assinar",
+        "label": "Assinar a CPI",
+        "outcomes": [
+          {
+            "chance": 2,
+            "text": "A comissão sai, a imprensa local adora e o governo fecha a cara.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 6
+              },
+              {
+                "add": "capital",
+                "value": -4
+              },
+              {
+                "add": "integrity",
+                "value": 3
+              },
+              {
+                "addTag": "style_reformer"
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "A CPI termina em pizza, mas seu nome ficou do lado certo.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 3
+              },
+              {
+                "add": "capital",
+                "value": -3
+              },
+              {
+                "add": "integrity",
+                "value": 2
+              },
+              {
+                "addTag": "style_reformer"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cargo",
+        "label": "Não assinar e indicar alguém para a diretoria",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Seu indicado assume e você passa a ter uma fatia da máquina.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 7
+              },
+              {
+                "add": "money",
+                "value": 3
+              },
+              {
+                "add": "integrity",
+                "value": -4
+              },
+              {
+                "add": "scandalRisk",
+                "value": 5
+              },
+              {
+                "addTag": "style_pragmatic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "adiar",
+        "label": "Pedir mais tempo para ler os documentos",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Quando termina de ler, a comissão já morreu de inanição.",
+            "effects": [
+              {
+                "add": "management",
+                "value": 2
+              },
+              {
+                "add": "media",
+                "value": -2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_entre_eleicoes",
+    "kind": "career",
+    "title": "Entre uma eleição e outra",
+    "text": "Sem mandato, o telefone toca menos e os convites rareiam. Os aliados de ontem agora mandam figurinha em vez de resposta. Sobra tempo, mas não sobra dinheiro, e a próxima eleição já começa a ser decidida em reuniões para as quais você não foi chamado. É preciso escolher como atravessar o deserto.",
+    "status": "rascunho",
+    "tags": ["carreira", "formacao", "derrota", "travessia"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "not": {
+            "office": ["vereador", "prefeito", "deputado", "senador", "governador", "presidente"]
+          }
+        }
+      ]
+    },
+    "weight": 2,
+    "choices": [
+      {
+        "id": "bases",
+        "label": "Voltar para as bases",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Você reaparece em assembleias, velórios e festas juninas.",
+            "effects": [
+              {
+                "add": "base",
+                "value": 5
+              },
+              {
+                "add": "prestige",
+                "value": 3
+              },
+              {
+                "add": "resilience",
+                "value": 2
+              },
+              {
+                "addTag": "origin_loyal"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "estudar",
+        "label": "Estudar e montar um plano de campanha",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Você chega à próxima disputa com mapa, metas e planilha.",
+            "effects": [
+              {
+                "add": "electoralStrategy",
+                "value": 5
+              },
+              {
+                "add": "management",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "comissionado",
+        "label": "Aceitar um cargo comissionado de um aliado",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O salário ajuda e o crachá abre algumas portas.",
+            "effects": [
+              {
+                "add": "money",
+                "value": 5
+              },
+              {
+                "add": "capital",
+                "value": 4
+              },
+              {
+                "add": "integrity",
+                "value": -2
+              },
+              {
+                "addTag": "style_pragmatic"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_promessa_categoria",
+    "kind": "career",
+    "title": "Promessa à categoria",
+    "text": "Numa assembleia lotada da sua antiga categoria, alguém puxa o coro do seu nome. O microfone chega à sua mão e todos esperam um compromisso. Uma lei, um projeto, uma data. Você sabe que prometer é fácil e que cumprir depende de gente que nunca pisou naquela assembleia.",
+    "status": "rascunho",
+    "tags": ["carreira", "formacao", "promessa", "origem"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "office": ["vereador", "prefeito", "deputado"]
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "prometer",
+        "label": "Prometer uma lei para a categoria",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A assembleia explode em aplausos e alguém anota a data no caderno.",
+            "effects": [
+              {
+                "add": "base",
+                "value": 6
+              },
+              {
+                "add": "media",
+                "value": 2
+              },
+              {
+                "addTag": "promessa_categoria"
+              },
+              {
+                "addTag": "origin_loyal"
+              },
+              {
+                "schedule": {
+                  "eventId": "ev_car_promessa_cobranca",
+                  "delayYears": 3
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "honesto",
+        "label": "Dizer que vai lutar, sem prometer prazo",
+        "outcomes": [
+          {
+            "chance": 2,
+            "text": "A sinceridade é respeitada, ainda que aplaudida com menos entusiasmo.",
+            "effects": [
+              {
+                "add": "base",
+                "value": 2
+              },
+              {
+                "add": "integrity",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "Um rival grita que você esqueceu de onde veio.",
+            "effects": [
+              {
+                "add": "base",
+                "value": -2
+              },
+              {
+                "add": "integrity",
+                "value": 3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_promessa_cobranca",
+    "kind": "career",
+    "title": "A categoria cobra a promessa",
+    "text": "Três anos depois, o caderno da assembleia reaparece. A categoria quer saber onde está a lei prometida naquela noite de aplausos. Há faixas na frente do seu gabinete e um vídeo antigo circulando com a sua voz empolgada. Os aliados sugerem que talvez seja hora de mudar de assunto.",
+    "status": "rascunho",
+    "tags": ["carreira", "formacao", "promessa", "origem"],
+    "when": {
+      "phase": "politica"
+    },
+    "scheduledOnly": true,
+    "choices": [
+      {
+        "id": "cumprir",
+        "label": "Gastar capital para aprovar o projeto",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.3,
+              "terms": [
+                {
+                  "stat": "articulation",
+                  "coef": 0.5
+                },
+                {
+                  "stat": "capital",
+                  "coef": 0.3
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "O projeto passa, apertado, e a categoria canta o seu nome.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": -6
+              },
+              {
+                "add": "base",
+                "value": 6
+              },
+              {
+                "addTag": "promessa_cumprida"
+              },
+              {
+                "addTag": "legacy_law"
+              },
+              {
+                "addTag": "origin_loyal"
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.6,
+              "terms": [
+                {
+                  "stat": "articulation",
+                  "coef": -0.4
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "O projeto morre na comissão, mas todos viram você brigar por ele.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": -6
+              },
+              {
+                "add": "base",
+                "value": 2
+              },
+              {
+                "addTag": "promessa_cumprida"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "adiar",
+        "label": "Explicar que o momento não é favorável",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "As faixas continuam lá, e o vídeo antigo ganha legenda irônica.",
+            "effects": [
+              {
+                "add": "base",
+                "value": -6
+              },
+              {
+                "add": "media",
+                "value": -3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_radio_local",
+    "kind": "career",
+    "title": "Um programa na rádio",
+    "text": "A rádio comunitária oferece meia hora semanal no horário do almoço, quando metade da cidade ouve e a outra metade finge que não. O dono da rádio quer audiência; os ouvintes querem polêmica; sua assessoria quer que você não fale nada que possa ser recortado depois.",
+    "status": "rascunho",
+    "tags": ["carreira", "formacao", "midia", "radio"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "office": ["vereador", "prefeito"]
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "polemica",
+        "label": "Fazer um programa animado, de bate-boca",
+        "outcomes": [
+          {
+            "chance": 2,
+            "text": "A audiência sobe e o seu bordão vira piada no mercado.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 7
+              },
+              {
+                "add": "oratory",
+                "value": 2
+              },
+              {
+                "addTag": "style_populist"
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "Um trecho mal cortado vira problema.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 3
+              },
+              {
+                "add": "scandalRisk",
+                "value": 3
+              },
+              {
+                "addTag": "style_populist"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "contas",
+        "label": "Usar o espaço para prestar contas",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Menos gente ouve, mas quem ouve passa a confiar.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 3
+              },
+              {
+                "add": "integrity",
+                "value": 2
+              },
+              {
+                "addTag": "style_reformer"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "recusar",
+        "label": "Recusar e evitar exposição",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Seu nome some das conversas de almoço.",
+            "effects": [
+              {
+                "add": "media",
+                "value": -2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_lideranca_camara",
+    "kind": "career",
+    "title": "Disputa pela liderança",
+    "text": "A bancada precisa escolher um líder. Os veteranos esperam que o mais antigo assuma, como sempre. Você conta os votos no guardanapo e percebe que, com duas promessas e um café bem servido, a vaga pode ser sua. O mais antigo, porém, tem boa memória e paciência longa.",
+    "status": "rascunho",
+    "tags": ["carreira", "formacao", "lideranca", "bancada"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "office": ["vereador", "deputado"]
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "disputar",
+        "label": "Disputar a liderança",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.2,
+              "terms": [
+                {
+                  "stat": "articulation",
+                  "coef": 0.6
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "Você vence por um voto e passa a negociar em nome de todos.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 8
+              },
+              {
+                "add": "articulation",
+                "value": 3
+              },
+              {
+                "addTag": "style_pragmatic"
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.7,
+              "terms": [
+                {
+                  "stat": "articulation",
+                  "coef": -0.5
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "Você perde e ganha um inimigo com boa memória.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": -4
+              },
+              {
+                "add": "resilience",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "apoiar",
+        "label": "Apoiar o veterano em troca de espaço",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O veterano assume e lembra de você na hora de distribuir relatorias.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 4
+              },
+              {
+                "add": "articulation",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_enchente",
+    "kind": "career",
+    "title": "Enchente na cidade",
+    "text": "Três dias de chuva e o rio sobe até a praça da matriz. Famílias estão no ginásio, a defesa civil está sem barco e as câmeras chegaram antes das doações. Todo político da cidade aparece de botas novas. Você precisa decidir o que fazer com a sua tarde e com a sua imagem.",
+    "status": "rascunho",
+    "tags": ["carreira", "formacao", "crise_local", "enchente"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "office": ["vereador", "prefeito"]
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "rua",
+        "label": "Ir para a rua carregar colchão",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "As fotos de você molhado até a cintura correm a cidade.",
+            "effects": [
+              {
+                "add": "base",
+                "value": 5
+              },
+              {
+                "add": "media",
+                "value": 4
+              },
+              {
+                "add": "resilience",
+                "value": 2
+              },
+              {
+                "addTag": "style_populist"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plano",
+        "label": "Coordenar abrigo e cobrar plano de drenagem",
+        "outcomes": [
+          {
+            "chance": 2,
+            "text": "O abrigo funciona e o projeto de drenagem entra na pauta.",
+            "effects": [
+              {
+                "add": "management",
+                "value": 4
+              },
+              {
+                "add": "base",
+                "value": 2
+              },
+              {
+                "addTag": "legacy_work"
+              },
+              {
+                "addTag": "style_technocrat"
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "O abrigo funciona, mas ninguém filma planilha.",
+            "effects": [
+              {
+                "add": "management",
+                "value": 4
+              },
+              {
+                "addTag": "style_technocrat"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "culpar",
+        "label": "Culpar o governo anterior na imprensa",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A frase rende manchete e alguns olhares tortos.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 4
+              },
+              {
+                "add": "integrity",
+                "value": -2
+              },
+              {
+                "addWorld": "polarization",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_boato_grupo",
+    "kind": "career",
+    "title": "Boato no grupo da família",
+    "text": "Uma montagem mal feita circula nos grupos de mensagem da cidade: você aparece, supostamente, recebendo um envelope num estacionamento. A foto é de outro ano, de outro lugar e de outra pessoa com o mesmo corte de cabelo. Mesmo assim, a sua tia já perguntou se é verdade.",
+    "status": "rascunho",
+    "tags": ["carreira", "formacao", "fake_news", "midia"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "yearBetween": [2010, 2026]
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "desmentir",
+        "label": "Desmentir com documentos e paciência",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.4,
+              "terms": [
+                {
+                  "stat": "media",
+                  "coef": 0.4
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "O desmentido alcança mais gente que a montagem.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 4
+              },
+              {
+                "add": "integrity",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.6,
+              "terms": [
+                {
+                  "stat": "media",
+                  "coef": -0.4
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "O desmentido chega tarde e o boato vira lenda urbana.",
+            "effects": [
+              {
+                "add": "base",
+                "value": -4
+              },
+              {
+                "add": "media",
+                "value": -2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "processar",
+        "label": "Processar quem espalhou",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O processo anda devagar e custa caro, mas assusta os próximos.",
+            "effects": [
+              {
+                "add": "money",
+                "value": -5
+              },
+              {
+                "add": "integrity",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "revidar",
+        "label": "Responder com um boato sobre o rival",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A guerra suja anima a militância e preocupa sua assessoria.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 3
+              },
+              {
+                "add": "base",
+                "value": 2
+              },
+              {
+                "add": "integrity",
+                "value": -4
+              },
+              {
+                "add": "scandalRisk",
+                "value": 5
+              },
+              {
+                "addTag": "style_populist"
+              },
+              {
+                "addWorld": "polarization",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_alianca_maior",
+    "kind": "career",
+    "title": "Aliança com um partido maior",
+    "text": "O presidente estadual de um partido grande quer você na coligação. Oferece tempo de propaganda, estrutura e dinheiro de campanha. Em troca, seu partido abre mão de candidatura própria e você subirá no palanque de gente que, até ontem, criticava em voz alta. A militância já está reunida esperando a sua resposta.",
+    "status": "rascunho",
+    "tags": ["carreira", "ascensao", "alianca", "partido"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "not": {
+            "office": ["senador", "governador", "presidente"]
+          }
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "aceitar",
+        "label": "Fechar a aliança",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A campanha ganha musculatura e a militância ganha um motivo de briga.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 7
+              },
+              {
+                "add": "money",
+                "value": 6
+              },
+              {
+                "add": "base",
+                "value": -3
+              },
+              {
+                "addTag": "style_pragmatic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "propria",
+        "label": "Manter a chapa própria",
+        "outcomes": [
+          {
+            "chance": 2,
+            "text": "A militância vibra, mas o caixa da campanha não.",
+            "effects": [
+              {
+                "add": "base",
+                "value": 4
+              },
+              {
+                "add": "integrity",
+                "value": 2
+              },
+              {
+                "add": "money",
+                "value": -3
+              },
+              {
+                "addTag": "origin_loyal"
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "A decisão custa caro e vários aliados mudam de lado.",
+            "effects": [
+              {
+                "add": "base",
+                "value": 2
+              },
+              {
+                "add": "capital",
+                "value": -5
+              },
+              {
+                "addTag": "origin_loyal"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_troca_partido",
+    "kind": "career",
+    "title": "Convite para trocar de partido",
+    "text": "Na janela de troca partidária, um partido em crescimento promete a você a presidência do diretório estadual e uma fatia generosa do fundo de campanha. O seu partido atual tem história, militância e nenhuma perspectiva. Os jornais já especulam. Seus antigos companheiros esperam que você desminta.",
+    "status": "rascunho",
+    "tags": ["carreira", "ascensao", "partido", "troca"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "office": ["vereador", "prefeito", "deputado"]
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "trocar",
+        "label": "Trocar de partido",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A ficha é assinada com fotógrafo e coxinha.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 6
+              },
+              {
+                "add": "money",
+                "value": 6
+              },
+              {
+                "add": "base",
+                "value": -4
+              },
+              {
+                "add": "integrity",
+                "value": -2
+              },
+              {
+                "addTag": "origin_betrayal"
+              },
+              {
+                "addTag": "style_pragmatic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ficar",
+        "label": "Ficar e reconstruir o partido",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Você vira referência de coerência num partido pequeno.",
+            "effects": [
+              {
+                "add": "base",
+                "value": 3
+              },
+              {
+                "add": "integrity",
+                "value": 3
+              },
+              {
+                "add": "capital",
+                "value": -2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_apoio_empresario",
+    "kind": "career",
+    "title": "Um empresário generoso",
+    "text": "Um empresário do setor de transporte quer ajudar na sua campanha. Ele fala de desenvolvimento, de emprego e de como admira gente nova na política. A quantia oferecida pagaria a campanha inteira. Ele também comenta, sem tirar os olhos do cardápio, que a concessão das linhas de ônibus vence no ano que vem.",
+    "status": "rascunho",
+    "tags": ["carreira", "ascensao", "financiamento", "empresario"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "office": ["vereador", "prefeito", "deputado"]
+        }
+      ]
+    },
+    "weight": [
+      {
+        "mult": 1
+      },
+      {
+        "when": {
+          "origin": "ori_empresario"
+        },
+        "mult": 1.5
+      }
+    ],
+    "choices": [
+      {
+        "id": "aceitar",
+        "label": "Aceitar a doação",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A campanha fica bonita e alguém, em algum lugar, guarda o recibo.",
+            "effects": [
+              {
+                "add": "money",
+                "value": 10
+              },
+              {
+                "add": "scandalRisk",
+                "value": 6
+              },
+              {
+                "add": "integrity",
+                "value": -3
+              },
+              {
+                "addTag": "style_pragmatic"
+              },
+              {
+                "schedule": {
+                  "eventId": "ev_car_concessao_onibus",
+                  "delayYears": 2,
+                  "chance": 0.6
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "transparente",
+        "label": "Aceitar só o permitido, com tudo publicado",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O valor encolhe, mas a planilha fica limpa.",
+            "effects": [
+              {
+                "add": "money",
+                "value": 4
+              },
+              {
+                "add": "integrity",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "recusar",
+        "label": "Recusar com educação",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Ele sorri, paga a conta e não liga mais.",
+            "effects": [
+              {
+                "add": "integrity",
+                "value": 3
+              },
+              {
+                "add": "money",
+                "value": -2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_concessao_onibus",
+    "kind": "career",
+    "title": "A concessão dos ônibus",
+    "text": "Chega a votação da nova concessão das linhas de ônibus. O empresário que ajudou na sua campanha manda flores para o gabinete, sem cartão, o que é uma forma muito eloquente de mandar cartão. O edital favorece a empresa dele em quase todos os critérios. Um repórter já pediu sua posição.",
+    "status": "rascunho",
+    "tags": ["carreira", "ascensao", "financiamento", "concessao"],
+    "when": {
+      "phase": "politica"
+    },
+    "scheduledOnly": true,
+    "choices": [
+      {
+        "id": "favorecer",
+        "label": "Votar a favor do edital como está",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O edital passa e as flores continuam chegando.",
+            "effects": [
+              {
+                "add": "money",
+                "value": 5
+              },
+              {
+                "add": "scandalRisk",
+                "value": 8
+              },
+              {
+                "add": "integrity",
+                "value": -4
+              },
+              {
+                "addTag": "style_pragmatic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "emendar",
+        "label": "Propor emendas que abrem a concorrência",
+        "outcomes": [
+          {
+            "chance": 2,
+            "text": "A tarifa cai um pouco e o empresário para de mandar flores.",
+            "effects": [
+              {
+                "add": "integrity",
+                "value": 4
+              },
+              {
+                "add": "media",
+                "value": 3
+              },
+              {
+                "add": "money",
+                "value": -4
+              },
+              {
+                "addTag": "style_reformer"
+              },
+              {
+                "addTag": "legacy_work"
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "As emendas caem, mas o repórter registra sua posição.",
+            "effects": [
+              {
+                "add": "integrity",
+                "value": 3
+              },
+              {
+                "add": "media",
+                "value": 2
+              },
+              {
+                "addTag": "style_reformer"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_debate_tv",
+    "kind": "career",
+    "title": "Debate decisivo",
+    "text": "Faltam dez dias para a eleição e a emissora regional organiza o debate final. As pesquisas mostram empate técnico. Sua equipe ensaiou respostas, tréplicas e até a cara de ofendido. Nos bastidores, chega uma pasta com uma denúncia antiga contra o adversário, ainda sem confirmação.",
+    "status": "rascunho",
+    "tags": ["carreira", "ascensao", "debate", "eleicao"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "not": {
+            "office": ["presidente"]
+          }
+        }
+      ]
+    },
+    "weight": 1.5,
+    "choices": [
+      {
+        "id": "propostas",
+        "label": "Apresentar propostas com números",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.3,
+              "terms": [
+                {
+                  "stat": "oratory",
+                  "coef": 0.3
+                },
+                {
+                  "stat": "management",
+                  "coef": 0.3
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "Você é a pessoa mais preparada do estúdio, e isso aparece.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 5
+              },
+              {
+                "add": "base",
+                "value": 3
+              },
+              {
+                "addTag": "style_technocrat"
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.6,
+              "terms": [
+                {
+                  "stat": "oratory",
+                  "coef": -0.4
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "Os números são bons, mas ninguém lembra deles no dia seguinte.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 1
+              },
+              {
+                "addTag": "style_technocrat"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "emocionar",
+        "label": "Contar a sua história e falar ao coração",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.3,
+              "terms": [
+                {
+                  "stat": "oratory",
+                  "coef": 0.6
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "A frase final vira o assunto da cidade.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 6
+              },
+              {
+                "add": "base",
+                "value": 4
+              },
+              {
+                "addTag": "style_populist"
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.5,
+              "terms": [
+                {
+                  "stat": "oratory",
+                  "coef": -0.4
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "A emoção soa ensaiada.",
+            "effects": [
+              {
+                "add": "media",
+                "value": -2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "denuncia",
+        "label": "Usar a denúncia não confirmada",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O adversário balança, e a emissora recebe um pedido de direito de resposta.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 5
+              },
+              {
+                "add": "integrity",
+                "value": -5
+              },
+              {
+                "add": "scandalRisk",
+                "value": 4
+              },
+              {
+                "addWorld": "polarization",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_greve_servidores",
+    "kind": "career",
+    "title": "Greve dos servidores",
+    "text": "Professores e servidores da saúde cruzam os braços pedindo reajuste. O caixa da prefeitura está no limite e o secretário de Finanças mostra gráficos em vermelho. Na porta, a faixa tem o seu nome escrito com tinta fresca. Alguns grevistas lembram de quando você estava do outro lado do balcão.",
+    "status": "rascunho",
+    "tags": ["carreira", "ascensao", "greve", "gestao"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "office": ["prefeito"]
+        }
+      ]
+    },
+    "weight": [
+      {
+        "mult": 1
+      },
+      {
+        "when": {
+          "origin": ["ori_sindicalista", "ori_professor"]
+        },
+        "mult": 2
+      }
+    ],
+    "choices": [
+      {
+        "id": "negociar",
+        "label": "Abrir mesa de negociação",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.3,
+              "terms": [
+                {
+                  "stat": "articulation",
+                  "coef": 0.5
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "Um acordo escalonado encerra a greve sem quebrar o caixa.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 3
+              },
+              {
+                "add": "base",
+                "value": 3
+              },
+              {
+                "add": "management",
+                "value": 2
+              },
+              {
+                "addTag": "style_pragmatic"
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.5,
+              "terms": [
+                {
+                  "stat": "articulation",
+                  "coef": -0.4
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "A negociação se arrasta e todos saem insatisfeitos.",
+            "effects": [
+              {
+                "add": "base",
+                "value": -3
+              },
+              {
+                "add": "capital",
+                "value": -2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "conceder",
+        "label": "Dar o reajuste pedido",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A greve acaba em festa e o caixa acaba em aperto.",
+            "effects": [
+              {
+                "add": "base",
+                "value": 5
+              },
+              {
+                "add": "money",
+                "value": -5
+              },
+              {
+                "add": "management",
+                "value": -2
+              },
+              {
+                "addTag": "origin_loyal"
+              },
+              {
+                "addTag": "style_populist"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "endurecer",
+        "label": "Cortar o ponto e endurecer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "As contas fecham e as portas da sua origem se fecham também.",
+            "effects": [
+              {
+                "add": "management",
+                "value": 3
+              },
+              {
+                "add": "base",
+                "value": -5
+              },
+              {
+                "add": "money",
+                "value": 3
+              },
+              {
+                "addTag": "origin_betrayal"
+              },
+              {
+                "addTag": "style_technocrat"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_primeiro_orcamento",
+    "kind": "career",
+    "title": "O primeiro orçamento",
+    "text": "O primeiro orçamento da sua gestão está na mesa. Dá para uma obra vistosa, daquelas que aparecem do avião, ou para trocar canos que ninguém vê e que vazam desde a década passada. Os vereadores aliados lembram que também têm suas listas. O secretário pede uma decisão até sexta.",
+    "status": "rascunho",
+    "tags": ["carreira", "ascensao", "orcamento", "gestao"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "office": ["prefeito"]
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "obra",
+        "label": "Fazer a obra vistosa",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A placa de inauguração já está encomendada.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 5
+              },
+              {
+                "add": "base",
+                "value": 4
+              },
+              {
+                "addTag": "style_populist"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "saneamento",
+        "label": "Investir em saneamento",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Ninguém corta fita em cano enterrado, mas a diarreia infantil cai.",
+            "effects": [
+              {
+                "add": "management",
+                "value": 4
+              },
+              {
+                "add": "integrity",
+                "value": 2
+              },
+              {
+                "addTag": "legacy_work"
+              },
+              {
+                "addTag": "style_technocrat"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aliados",
+        "label": "Atender as listas dos vereadores aliados",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A Câmara aprova tudo o que você manda, por enquanto.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 7
+              },
+              {
+                "add": "scandalRisk",
+                "value": 2
+              },
+              {
+                "addTag": "style_pragmatic"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_relatoria",
+    "kind": "career",
+    "title": "Relatoria de um projeto",
+    "text": "A mesa da Casa sorteia você relator de um projeto que mexe com a vida de milhões e que quase ninguém leu. Os lobistas já descobriram o número do seu gabinete. O governo quer pressa, a oposição quer audiências públicas e a sua assessoria quer saber se pode tirar férias.",
+    "status": "rascunho",
+    "tags": ["carreira", "ascensao", "congresso", "relatoria"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "office": ["deputado"]
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "tecnico",
+        "label": "Fazer um relatório técnico e ouvir especialistas",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.3,
+              "terms": [
+                {
+                  "stat": "management",
+                  "coef": 0.5
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "O parecer é elogiado até por quem votou contra.",
+            "effects": [
+              {
+                "add": "management",
+                "value": 3
+              },
+              {
+                "add": "capital",
+                "value": 3
+              },
+              {
+                "addTag": "legacy_law"
+              },
+              {
+                "addTag": "style_technocrat"
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.5,
+              "terms": [
+                {
+                  "stat": "management",
+                  "coef": -0.4
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "O relatório é bom, mas chega depois do acordo.",
+            "effects": [
+              {
+                "add": "management",
+                "value": 2
+              },
+              {
+                "addTag": "style_technocrat"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "negociar",
+        "label": "Negociar o texto com todos os lados",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O texto vira uma colcha de retalhos aprovada por ampla maioria.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 7
+              },
+              {
+                "add": "articulation",
+                "value": 2
+              },
+              {
+                "add": "scandalRisk",
+                "value": 2
+              },
+              {
+                "addTag": "style_pragmatic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "holofote",
+        "label": "Transformar a relatoria em palanque",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Você dá mais entrevistas do que lê páginas.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 6
+              },
+              {
+                "add": "capital",
+                "value": -2
+              },
+              {
+                "addTag": "style_populist"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_traicao_aliado",
+    "kind": "career",
+    "title": "Traição de um aliado",
+    "text": "Seu aliado mais próximo, aquele que dividiu carro, pastel e palanque, aparece numa foto jantando com o grupo adversário. No dia seguinte, um áudio seu reclamando da direção do partido vaza para a imprensa. Só ele tinha aquele áudio. Ele liga dizendo que pode explicar tudo.",
+    "status": "rascunho",
+    "tags": ["carreira", "ascensao", "traicao", "alianca"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "office": ["vereador", "prefeito", "deputado"]
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "retaliar",
+        "label": "Retaliar e expor o traidor",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A briga vira novela e o público escolhe pipoca.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 4
+              },
+              {
+                "add": "capital",
+                "value": -3
+              },
+              {
+                "addWorld": "polarization",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "perdoar",
+        "label": "Ouvir a explicação e recompor",
+        "outcomes": [
+          {
+            "chance": 2,
+            "text": "A aliança sobrevive, mais desconfiada e mais útil.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 4
+              },
+              {
+                "add": "articulation",
+                "value": 2
+              },
+              {
+                "addTag": "style_pragmatic"
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "Ele trai de novo, agora com mais informação.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": -5
+              },
+              {
+                "add": "resilience",
+                "value": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "silencio",
+        "label": "Engolir em silêncio e reorganizar o grupo",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Você troca a equipe e aprende a não mandar áudio.",
+            "effects": [
+              {
+                "add": "resilience",
+                "value": 3
+              },
+              {
+                "add": "electoralStrategy",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
