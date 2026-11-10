@@ -14,10 +14,14 @@
   "scripts": {
     "build": "tsc -b",
     "typecheck": "tsc -b",
-    "test": "vitest run"
+    "test": "vitest run",
+    "start": "node dist/main.js"
   },
   "dependencies": {
     "@mandato/engine": "workspace:*",
     "@mandato/content": "workspace:*"
+  },
+  "bin": {
+    "mandato": "./dist/main.js"
   }
 }

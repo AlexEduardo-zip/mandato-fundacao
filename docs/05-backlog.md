@@ -79,9 +79,9 @@ Todo conteúdo nasce com `status: "rascunho"`; a revisão humana está na trilha
 ## E3 · Cliente CLI (M2)
 | ✔ | ID | História | Prior. | Tam. |
 |---|---|---|---|---|
-| [ ] | E3-0 | CLI jogável: criação, vida civil, turnos, decisões, eleição e final, em texto | P0 | L |
-| [ ] | E3-7 | Save e continuar (arquivo JSON local) | P0 | S |
-| [ ] | E3-11 | Modo não interativo do CLI (decisões por script) para testes e demos | P1 | S |
+| [x] | E3-0 | CLI jogável: criação, vida civil, turnos, decisões, eleição e final, em texto | P0 | L |
+| [x] | E3-7 | Save e continuar (arquivo JSON local) | P0 | S |
+| [x] | E3-11 | Modo não interativo do CLI (decisões por script) para testes e demos | P1 | S |
 
 ## E4 · Meta e rejogabilidade, lógica (M2)
 | ✔ | ID | História | Prior. | Tam. |

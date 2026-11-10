@@ -37,4 +37,19 @@ Trilha A em andamento (atualizado em 2026-11-10).
 
 Conteúdo atual: 17 âncoras, 28 eventos civis, 61 de carreira, 6 origens, 6 partidos e os textos do veredito, todos em `rascunho`. Simulação em lote: `pnpm --filter @mandato/tools simulate 5000 <seed>`.
 
+## Como jogar (terminal)
+
+```bash
+pnpm install && pnpm build
+pnpm mandato                       # nova partida (cria o personagem pelos menus)
+pnpm mandato --seed minha-seed     # mesma seed e mesmas escolhas, mesmo resultado
+pnpm mandato --quick               # modo rápido: pula a vida civil
+pnpm mandato --continue            # retoma de mandato-save.json
+pnpm mandato --script demo.json    # não interativo; ver abaixo
+```
+
+Em cada menu, responda com o número da opção, com a chave dela ou com `*` (primeira opção). `Salvar e sair` pausa a partida, que também é salva a cada decisão.
+
+Um script é um JSON `{ "seed": "demo", "character": { ... }, "answers": ["*", "end", ...] }`. Com `character`, a criação é pulada; sem ele, as primeiras respostas criam o personagem (origem, partido, idade, pontos). Quando as respostas acabam, a partida é pausada e salva.
+
 O backlog tem duas trilhas: **A** (autônoma, verificável por teste) e **B** (humana, no final: UI, visual, revisão, playtest, deploy).

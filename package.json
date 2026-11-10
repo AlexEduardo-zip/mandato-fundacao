@@ -12,7 +12,8 @@
     "format:check": "prettier --check .",
     "typecheck": "pnpm -r --if-present typecheck",
     "build": "pnpm -r --if-present build",
-    "test": "pnpm -r --if-present test"
+    "test": "pnpm -r --if-present test",
+    "mandato": "pnpm --filter @mandato/cli start"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
