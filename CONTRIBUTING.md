@@ -2,6 +2,8 @@
 
 ## Fluxo
 
+- pnpm vem pelo corepack: rode `corepack enable` uma vez (os scripts chamam `pnpm` direto).
+
 - Trabalhe a partir de `docs/05-backlog.md`, apenas na Trilha A.
 - Um commit por história, mensagem começando pelo ID: `E1-3: avaliador de condições`.
 - Ao concluir, marque `[x]` na história do backlog no mesmo commit.
