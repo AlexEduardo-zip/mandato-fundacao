@@ -19,7 +19,7 @@ describe("real content", () => {
   it("passes validation with 17 anchors, 6 origins and the fictional parties", () => {
     const { errors, counts } = validateContent(real(), strict);
     expect(errors).toEqual([]);
-    expect(counts).toEqual({ anchors: 17, events: 49, origins: 6, parties: 6, blocs: 3 });
+    expect(counts).toEqual({ anchors: 17, events: 69, origins: 6, parties: 6, blocs: 3 });
   });
 
   it("keeps every item as a draft", () => {
@@ -158,6 +158,35 @@ describe("career events of formation and rise (E2-6)", () => {
       "promessa_cumprida",
     ];
     for (const t of tags) expect(text, t).toContain(`"addTag":"${t}"`);
+  });
+});
+
+describe("career events of peak and crisis (E2-7)", () => {
+  type Ev = { id: string; tags: string[]; when?: unknown };
+  const crisis = () =>
+    (real().events as Ev[]).filter(
+      (e) => e.tags.includes("carreira") && (e.tags.includes("auge") || e.tags.includes("crise")),
+    );
+
+  it("has at least 20 events, all for the political phase", () => {
+    expect(crisis().length).toBeGreaterThanOrEqual(20);
+    for (const e of crisis()) expect(JSON.stringify(e.when), e.id).toContain('"phase":"politica"');
+  });
+
+  it("opens a scandal event when the hidden risk passes 60 (doc 09)", () => {
+    const threshold = defaultConfig.election.scandalRiskThreshold;
+    const gated = crisis().filter((e) =>
+      JSON.stringify(e.when).includes(`"attr":"scandalRisk","op":">=","value":${threshold}`),
+    );
+    expect(gated.length).toBeGreaterThan(0);
+  });
+
+  it("can start and clear an active scandal and mark a negative legacy", () => {
+    const text = JSON.stringify(crisis());
+    for (const t of [defaultConfig.election.scandalTag, "legacy_scandal", "legacy_failure"]) {
+      expect(text, t).toContain(`"addTag":"${t}"`);
+    }
+    expect(text).toContain(`"removeTag":"${defaultConfig.election.scandalTag}"`);
   });
 });
 
