@@ -1,0 +1,111 @@
+{
+  "archetypes": {
+    "reformador": {
+      "label": "Reformador",
+      "status": "rascunho",
+      "summary": "Insistiu em mudar as regras do jogo e foi fiel a essa linha até o fim.",
+      "description": "Passou a carreira tentando consertar a máquina por dentro, mesmo quando a máquina preferia continuar quebrada. Ganhou inimigos em todos os partidos, inclusive no seu, e perdeu votações que outros teriam evitado. Deixou leis, comissões transmitidas ao vivo e uma lista de colegas que nunca mais o convidaram para jantar. Os livros talvez lembrem com mais carinho do que os aliados lembraram."
+    },
+    "articulador": {
+      "label": "Articulador",
+      "status": "rascunho",
+      "summary": "Fez da conversa e da costura política a sua principal ferramenta.",
+      "description": "Conhecia o nome do filho de cada deputado e o preço de cada voto, nem sempre em dinheiro. Transformou cafés em acordos e acordos em maiorias. Poucos projetos levam a sua assinatura, mas quase nenhum passou sem a sua conversa no corredor. Para uns, foi o óleo que fez a engrenagem girar; para outros, a própria engrenagem."
+    },
+    "populista": {
+      "label": "Populista",
+      "status": "rascunho",
+      "summary": "Falou direto ao povo e colheu o aplauso, com a conta ficando para depois.",
+      "description": "Tinha a frase certa para cada microfone e a foto certa para cada tragédia. Encheu praças, dominou programas de rádio e fez a militância chorar mais de uma vez. As obras eram vistosas, as promessas, maiores ainda. Quando as contas chegaram, já havia outro palanque à espera. O povo nunca esqueceu a voz; os técnicos nunca esqueceram as planilhas."
+    },
+    "tecnocrata": {
+      "label": "Tecnocrata",
+      "status": "rascunho",
+      "summary": "Governou por planilhas, metas e relatórios, nem sempre com votos.",
+      "description": "Acreditava que um bom indicador vale mais que um bom discurso, e quase sempre tinha razão, exceto em época de eleição. Deixou sistemas que funcionam, canos que não vazam e relatórios que ninguém leu até precisar deles. Nunca entendeu por que o eleitor preferia a fita de inauguração ao saneamento. Respeitado pelos especialistas, esquecido pelos cabos eleitorais."
+    },
+    "sobrevivente": {
+      "label": "Sobrevivente",
+      "status": "rascunho",
+      "summary": "Atravessou crises e legislaturas sem nunca se definir por completo.",
+      "description": "Esteve em todos os governos e em nenhum deles por inteiro. Mudou de opinião quando o vento mudou e mudou de novo quando o vento voltou. Atravessou escândalos sem ser citado, reformas sem ser cobrado e eleições sem grandes vitórias nem grandes derrotas. É difícil dizer o que defendeu, mas ninguém pode negar que continuou de pé."
+    },
+    "estadista": {
+      "label": "Estadista",
+      "status": "rascunho",
+      "summary": "Chegou longe com reputação intacta e deixou marca no país.",
+      "description": "Chegou aos cargos mais altos sem perder o respeito de quem votou contra. Tomou decisões impopulares quando eram necessárias e explicou cada uma delas em voz alta. Teve adversários, mas poucos inimigos. Saiu de cena deixando instituições mais fortes do que encontrou. É o tipo de nome que vira avenida, escola e, com sorte, exemplo."
+    },
+    "promessa_nao_cumprida": {
+      "label": "Promessa não cumprida",
+      "status": "rascunho",
+      "summary": "Tinha ambição e talento de sobra, mas a carreira ficou aquém do prometido.",
+      "description": "Começou como a grande aposta da sua geração. Tinha discurso, energia e um plano para chegar ao topo antes dos cinquenta. As derrotas vieram nos momentos errados, as alianças se desfizeram nas horas decisivas e o topo foi sempre o próximo ciclo. Fica a lembrança de um talento que a política não soube, ou não quis, aproveitar."
+    },
+    "fiel_origens": {
+      "label": "Fiel às origens",
+      "status": "rascunho",
+      "summary": "Nunca esqueceu de onde veio, e isso moldou cada escolha.",
+      "description": "Levou para cada gabinete o jeito e a pauta de onde veio. Recusou atalhos que exigiam esquecer os antigos companheiros e cumpriu promessas que outros teriam deixado na gaveta. Nem sempre chegou mais longe por isso, mas chegou inteiro. Na sua antiga categoria, ainda há quem guarde o santinho da primeira campanha na carteira."
+    },
+    "traiu_base": {
+      "label": "Traiu a base",
+      "status": "rascunho",
+      "summary": "Subiu na vida deixando para trás quem o levou até ali.",
+      "description": "Os primeiros votos vieram das assembleias, dos bairros e das portas onde bateu quando ninguém o conhecia. Com o tempo, as visitas rarearam e as decisões passaram a favorecer quem pagava as campanhas. Chegou aonde queria, mas não com quem começou. Na sua antiga categoria, o nome ainda é pronunciado com um silêncio constrangido."
+    },
+    "caido_desgraca": {
+      "label": "Caído em desgraça",
+      "status": "rascunho",
+      "summary": "A reputação desabou antes que a carreira terminasse.",
+      "description": "Houve um tempo em que o seu nome abria portas. Depois, passou a fechá-las. Escândalos, processos e manchetes ocuparam o espaço que antes era das obras e dos discursos. Os aliados sumiram primeiro, os eleitores depois. A carreira terminou nos noticiários policiais, longe das cerimônias que um dia pareceram garantidas."
+    }
+  },
+  "tiers": [
+    {
+      "label": "Anônimo",
+      "status": "rascunho",
+      "summary": "Passou pela política sem deixar rastro; poucos lembram o seu nome fora da família."
+    },
+    {
+      "label": "Local",
+      "status": "rascunho",
+      "summary": "Lembrado na cidade onde fez carreira, com nome em placa de praça ou de posto de saúde."
+    },
+    {
+      "label": "Regional",
+      "status": "rascunho",
+      "summary": "Um nome conhecido no estado, citado nas conversas sobre a política da região."
+    },
+    {
+      "label": "Nacional",
+      "status": "rascunho",
+      "summary": "Um nome conhecido no país, com espaço garantido nas retrospectivas de fim de ano."
+    },
+    {
+      "label": "Histórico",
+      "status": "rascunho",
+      "summary": "Entrou para os livros de história e para as provas de vestibular."
+    }
+  ],
+  "endings": {
+    "vida_civil": {
+      "label": "Permaneceu na vida civil",
+      "status": "rascunho",
+      "summary": "Nunca cruzou a porta da política e seguiu a vida fora dos holofotes.",
+      "description": "As portas da política estiveram entreabertas, mas você nunca chegou a atravessá-las. Seguiu na sua categoria, no seu bairro, no seu ofício. Talvez tenha feito mais diferença assim do que teria feito num gabinete; talvez não. O que se sabe é que, nas eleições seguintes, alguém bateu na sua porta pedindo apoio, e você sabia exatamente o que perguntar."
+    },
+    "cassado": {
+      "label": "Cassado",
+      "status": "rascunho",
+      "summary": "O mandato terminou por decisão de outros, e não nas urnas.",
+      "description": "O plenário votou, o painel acendeu e o mandato acabou antes do prazo. A inelegibilidade veio junto, encerrando por anos qualquer tentativa de volta. Houve quem chamasse de justiça e quem chamasse de perseguição; o resultado, para a sua carreira, foi o mesmo. A história ainda vai discutir os detalhes, mas o placar já foi publicado."
+    },
+    "aposentado_no_auge": {
+      "label": "Aposentado no auge",
+      "status": "rascunho",
+      "summary": "Saiu de cena no momento certo, com a carreira em alta.",
+      "description": "Saiu quando ainda pediam que ficasse, o que é raro e quase sempre sábio. Deixou o cargo com a reputação em alta, os aliados agradecidos e os adversários sem munição. Passou a ser chamado para palestras, homenagens e conselhos discretos. Na política, poucos sabem a hora de sair; você foi um deles."
+    }
+  }
+}

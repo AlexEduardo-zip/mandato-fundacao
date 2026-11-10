@@ -27,6 +27,7 @@ Tudo que o Claude não deve decidir sozinho entra aqui durante a Trilha A. Forma
 - [ ] conteúdo · 21 eventos de carreira de formação e ascensão (`events-career-ascensao.json`) · escritos por IA; revisar tom da sátira (enchente, greve, boato), se algum dilema parece retratar caso real e se as opções "corretas" não soam moralistas
 - [ ] conteúdo · 20 eventos de auge e crise (`events-career-crise.json`) · escândalo, delação, Conselho de Ética, afastamento, emendas sem assinatura e vídeo falso podem lembrar casos reais recentes; revisar se algum dilema soa como alusão a pessoa ou partido real
 - [ ] conteúdo · 20 eventos de legado, sucessão e reabilitação (`events-career-legado.json`) · temas como herdeiro na política, queima de arquivo e absolvição; revisar se o tom não vira juízo moral sobre dinastias ou sobre réus absolvidos
+- [ ] conteúdo · Textos de arquétipos, níveis e finais (`texts.json`) · tom do veredito final, especialmente "Traiu a base" e "Caído em desgraça", que julgam o jogador; revisar se soam como sátira e não como sermão
 - [ ] balanceamento · Efeitos dos eventos civis (±1 a ±9) e probabilidades dos desfechos · provisórios, ajustar na simulação em lote (E5-1)
 
 ## Jurídico

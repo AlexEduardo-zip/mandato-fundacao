@@ -25,18 +25,22 @@ export const ARCHETYPES = [
 ] as const;
 export type ArchetypeId = (typeof ARCHETYPES)[number];
 
-export type EndingId = "vida_civil" | "cassado" | "aposentado_no_auge";
+export const ENDINGS = ["vida_civil", "cassado", "aposentado_no_auge"] as const;
+export type EndingId = (typeof ENDINGS)[number];
 
 export interface Verdict {
   archetype: ArchetypeId;
   archetypeLabel: string;
+  archetypeDescription: string | null;
   /** 1..5: Anônimo, Local, Regional, Nacional, Histórico. */
   legacyTier: number;
   legacyLabel: string;
+  legacySummary: string | null;
   dimensions: Record<Dimension, number>;
   total: number;
   ending: EndingId | null;
   endingLabel: string | null;
+  endingDescription: string | null;
   bestOffice: OfficeId | null;
   timeline: HistoryEntry[];
   summary: string;
@@ -214,12 +218,15 @@ export function evaluate(state: GameState, config: EngineConfig = defaultConfig)
   return {
     archetype,
     archetypeLabel,
+    archetypeDescription: texts.archetypes[archetype]?.description ?? null,
     legacyTier: tierIndex + 1,
     legacyLabel,
+    legacySummary: texts.tierSummaries[tierIndex] ?? null,
     dimensions,
     total,
     ending,
     endingLabel: endingText?.label ?? null,
+    endingDescription: endingText?.description ?? null,
     bestOffice: office,
     timeline: state.player.history.filter((h) => h.kind !== "choice"),
     summary,

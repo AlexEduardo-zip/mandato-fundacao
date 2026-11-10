@@ -16,5 +16,6 @@ export function loadRawContent(dir: string = DATA_DIR): RawContent {
     events,
     origins: read("origins.json"),
     parties: read("parties.json"),
+    texts: read("texts.json"),
   };
 }

@@ -1,7 +1,20 @@
-import { defaultConfig, startTurn, createGameState } from "@mandato/engine";
+import {
+  ARCHETYPES,
+  ENDINGS,
+  createGameState,
+  defaultConfig,
+  evaluate,
+  startTurn,
+} from "@mandato/engine";
 import { describe, expect, it } from "vitest";
 import { loadRawContent } from "./load.js";
-import { toCatalog, toOriginConfigs, validateContent, type RawContent } from "./validate.js";
+import {
+  toCatalog,
+  toOriginConfigs,
+  toTexts,
+  validateContent,
+  type RawContent,
+} from "./validate.js";
 
 const real = () => loadRawContent();
 const strict = { expectedAnchors: 17, expectedOrigins: 6 };
@@ -213,6 +226,46 @@ describe("career events of legacy, succession and rehabilitation (E2-8)", () => 
     expect(text).toContain('"addTag":"legacy_scandal","value":-1');
     expect(text).toContain('"addTag":"origin_betrayal","value":-1');
     expect(text).toContain(`"removeTag":"${defaultConfig.election.scandalTag}"`);
+  });
+});
+
+describe("verdict texts (E2-9)", () => {
+  it("covers every archetype, tier and special ending with a long description", () => {
+    const texts = toTexts(real().texts);
+    for (const a of ARCHETYPES) expect(texts.archetypes[a]?.description, a).toBeTruthy();
+    for (const e of ENDINGS) expect(texts.endings[e]?.description, e).toBeTruthy();
+    expect(texts.tiers).toEqual(defaultConfig.texts.tiers);
+    expect(texts.tierSummaries).toHaveLength(5);
+  });
+
+  it("reaches the final verdict through the engine config", () => {
+    const config = { ...defaultConfig, texts: toTexts(real().texts) };
+    const state = createGameState({
+      seed: "texts",
+      originId: "ori_professor",
+      party: "par_pdp",
+      age: 30,
+    });
+    const verdict = evaluate(state, config);
+    expect(verdict.archetypeDescription).toBe(
+      config.texts.archetypes[verdict.archetype]?.description,
+    );
+    expect(verdict.legacySummary).toBe(config.texts.tierSummaries[verdict.legacyTier - 1]);
+    expect(verdict.endingDescription).toBe(config.texts.endings.vida_civil?.description);
+  });
+
+  it("rejects a missing archetype, a renamed label or a description out of range", () => {
+    const raw = clone(real());
+    const t = raw.texts as {
+      archetypes: Record<string, { label: string; description: string }>;
+    };
+    delete t.archetypes.estadista;
+    t.archetypes.reformador!.label = "Reformista";
+    t.archetypes.populista!.description = "Curto demais.";
+    const text = validateContent(raw, strict).errors.join();
+    expect(text).toContain("missing archetype estadista");
+    expect(text).toContain("differs from doc 09");
+    expect(text).toContain("description has 2 words");
   });
 });
 

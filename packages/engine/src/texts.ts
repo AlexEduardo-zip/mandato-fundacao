@@ -1,8 +1,18 @@
 // Player-facing strings (pt-BR). Kept as data, overridable by content.
+export interface VerdictText {
+  label: string;
+  /** One line for the verdict summary. */
+  summary: string;
+  /** Longer text for the final screen; content provides it. */
+  description?: string;
+}
+
 export interface GameTexts {
-  archetypes: Record<string, { label: string; summary: string }>;
+  archetypes: Record<string, VerdictText>;
   tiers: string[];
-  endings: Record<string, { label: string; summary: string }>;
+  /** One line per legacy tier, same order as `tiers`. */
+  tierSummaries: string[];
+  endings: Record<string, VerdictText>;
   verdictSummary: string;
   /** Origin-to-office line of the epilogue; blank when either part is unknown. */
   epilogue: string;
@@ -55,6 +65,13 @@ export const defaultTexts: GameTexts = {
     },
   },
   tiers: ["Anônimo", "Local", "Regional", "Nacional", "Histórico"],
+  tierSummaries: [
+    "Passou pela política sem deixar rastro.",
+    "Lembrado na cidade onde fez carreira.",
+    "Um nome conhecido no estado.",
+    "Um nome conhecido no país.",
+    "Entrou para os livros de história.",
+  ],
   endings: {
     vida_civil: {
       label: "Permaneceu na vida civil",

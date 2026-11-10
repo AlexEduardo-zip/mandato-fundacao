@@ -1,10 +1,20 @@
-import { defaultConfig, type Catalog, type GameEvent, type OriginConfig } from "@mandato/engine";
+import {
+  ARCHETYPES,
+  ENDINGS,
+  defaultConfig,
+  defaultTexts,
+  type Catalog,
+  type GameEvent,
+  type GameTexts,
+  type OriginConfig,
+} from "@mandato/engine";
 import { z } from "zod";
 import {
   anchorsFileSchema,
   eventsFileSchema,
   originsFileSchema,
   partiesFileSchema,
+  textsFileSchema,
   type ContentOrigin,
 } from "./schemas.js";
 
@@ -14,6 +24,8 @@ export interface RawContent {
   events: unknown;
   origins: unknown;
   parties: unknown;
+  /** Archetype, legacy tier and ending texts of the final verdict. */
+  texts: unknown;
 }
 
 export interface ValidationOptions {
@@ -63,6 +75,9 @@ const forbiddenRe = new RegExp(
 const MIN_WORDS = 40;
 const MAX_WORDS = 90;
 const MAX_WORLD_EFFECT = 15;
+const MAX_SUMMARY_WORDS = 25;
+
+const wordCount = (text: string) => text.trim().split(/\s+/).length;
 
 function formatIssues(file: string, error: z.ZodError): string[] {
   return error.issues.map((i) => `${file}: ${i.path.join(".") || "(root)"}: ${i.message}`);
@@ -93,10 +108,12 @@ export function validateContent(
   const events = eventsFileSchema.safeParse(raw.events);
   const origins = originsFileSchema.safeParse(raw.origins);
   const parties = partiesFileSchema.safeParse(raw.parties);
+  const texts = textsFileSchema.safeParse(raw.texts);
   if (!anchors.success) errors.push(...formatIssues("anchors.json", anchors.error));
   if (!events.success) errors.push(...formatIssues("events-*.json", events.error));
   if (!origins.success) errors.push(...formatIssues("origins.json", origins.error));
   if (!parties.success) errors.push(...formatIssues("parties.json", parties.error));
+  if (!texts.success) errors.push(...formatIssues("texts.json", texts.error));
 
   const doorIds = Object.keys(defaultConfig.civil.doors);
 
@@ -226,11 +243,53 @@ export function validateContent(
     }
   }
 
+  if (texts.success) {
+    const t = texts.data;
+    const sameKeys = (file: string, got: string[], want: readonly string[]) => {
+      for (const k of want) if (!got.includes(k)) errors.push(`texts.json: missing ${file} ${k}`);
+      for (const k of got) if (!want.includes(k)) errors.push(`texts.json: unknown ${file} ${k}`);
+    };
+    sameKeys("archetype", Object.keys(t.archetypes), ARCHETYPES);
+    sameKeys("ending", Object.keys(t.endings), ENDINGS);
+    if (t.tiers.length !== defaultTexts.tiers.length) {
+      errors.push(
+        `texts.json: expected ${defaultTexts.tiers.length} tiers, found ${t.tiers.length}`,
+      );
+    }
+    const labelled = [
+      ...Object.entries(t.archetypes).map(
+        ([k, v]) => [`archetype ${k}`, v, defaultTexts.archetypes[k]?.label] as const,
+      ),
+      ...Object.entries(t.endings).map(
+        ([k, v]) => [`ending ${k}`, v, defaultTexts.endings[k]?.label] as const,
+      ),
+      ...t.tiers.map((v, i) => [`tier ${i + 1}`, v, defaultTexts.tiers[i]] as const),
+    ];
+    for (const [what, v, docLabel] of labelled) {
+      // Labels are fixed by doc 09; content may only rewrite the prose.
+      if (docLabel !== undefined && v.label !== docLabel) {
+        errors.push(`texts.json: ${what} label "${v.label}" differs from doc 09 "${docLabel}"`);
+      }
+      if (wordCount(v.summary) > MAX_SUMMARY_WORDS) {
+        errors.push(`texts.json: ${what} summary has more than ${MAX_SUMMARY_WORDS} words`);
+      }
+      if ("description" in v) {
+        const words = wordCount(v.description);
+        if (words < MIN_WORDS || words > MAX_WORDS) {
+          errors.push(
+            `texts.json: ${what} description has ${words} words, expected ${MIN_WORDS}-${MAX_WORDS}`,
+          );
+        }
+      }
+    }
+  }
+
   for (const [file, value] of [
     ["anchors.json", raw.anchors],
     ["events", raw.events],
     ["origins.json", raw.origins],
     ["parties.json", raw.parties],
+    ["texts.json", raw.texts],
   ] as const) {
     for (const [path, text] of strings(value, "")) {
       const hit = text.match(forbiddenRe);
@@ -274,4 +333,27 @@ export function toOriginConfigs(rawOrigins: unknown): Record<string, OriginConfi
       omit(o, ["id", "status", "strengths", "weaknesses", "eventTags"]) as unknown as OriginConfig,
     ]),
   );
+}
+
+/** Verdict texts from content over the engine defaults (headlines and summaries stay as they are). */
+export function toTexts(rawTexts: unknown, base: GameTexts = defaultTexts): GameTexts {
+  const t = textsFileSchema.parse(rawTexts);
+  const strip = (v: { label: string; summary: string; description: string }) => ({
+    label: v.label,
+    summary: v.summary,
+    description: v.description,
+  });
+  return {
+    ...base,
+    archetypes: {
+      ...base.archetypes,
+      ...Object.fromEntries(Object.entries(t.archetypes).map(([k, v]) => [k, strip(v)])),
+    },
+    endings: {
+      ...base.endings,
+      ...Object.fromEntries(Object.entries(t.endings).map(([k, v]) => [k, strip(v)])),
+    },
+    tiers: t.tiers.map((x) => x.label),
+    tierSummaries: t.tiers.map((x) => x.summary),
+  };
 }

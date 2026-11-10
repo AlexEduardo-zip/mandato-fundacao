@@ -159,3 +159,17 @@ export const careerEventSchema = eventSchema.refine(
 export const anchorsFileSchema = z.array(anchorSchema);
 export const eventsFileSchema = z.array(careerEventSchema);
 export const originsFileSchema = z.array(originSchema);
+
+const verdictText = z.strictObject({
+  label: strings,
+  status: statusSchema,
+  summary: strings,
+  description: strings,
+});
+
+export const textsFileSchema = z.strictObject({
+  archetypes: z.record(z.string(), verdictText),
+  tiers: z.array(z.strictObject({ label: strings, status: statusSchema, summary: strings })),
+  endings: z.record(z.string(), verdictText),
+});
+export type ContentTexts = z.infer<typeof textsFileSchema>;
