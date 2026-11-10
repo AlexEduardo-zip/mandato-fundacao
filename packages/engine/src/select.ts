@@ -36,7 +36,7 @@ export function eventWeight(
   );
 }
 
-/** Career events that may be drawn now: right condition, not scheduled-only, off cooldown, weight > 0. */
+/** Career events that may be drawn now: right condition, not scheduled-only, not a used `once`, off cooldown, weight > 0. */
 export function eligibleEvents(
   state: GameState,
   catalog: Catalog,
@@ -45,6 +45,7 @@ export function eligibleEvents(
   return catalog.events
     .filter((e) => e.kind === "career" && !e.scheduledOnly)
     .filter((e) => !e.when || evaluateCondition(e.when, state))
+    .filter((e) => !(e.once && lastFiredYear(state, e.id) !== undefined))
     .filter((e) => !isOnCooldown(state, e, config))
     .filter((e) => eventWeight(e, state, config) > 0)
     .sort((a, b) => a.id.localeCompare(b.id));

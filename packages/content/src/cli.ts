@@ -5,6 +5,8 @@ const { errors, counts } = validateContent(loadRawContent(), {
   expectedAnchors: 17,
   expectedOrigins: 6,
   minEvents: 89,
+  minCivilEvents: 28,
+  minCareerEvents: 60,
 });
 
 if (errors.length > 0) {

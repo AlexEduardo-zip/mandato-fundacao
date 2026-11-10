@@ -185,6 +185,8 @@ export interface GameEvent {
   tags?: string[];
   /** Never drawn at random; only fires through `schedule`. */
   scheduledOnly?: boolean;
+  /** Fires at most once per game. */
+  once?: boolean;
   cooldownTurns?: number;
 }
 

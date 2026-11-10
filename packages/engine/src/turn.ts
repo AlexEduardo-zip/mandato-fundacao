@@ -60,7 +60,10 @@ function runScheduled(
       continue;
     }
     if (item.chance !== undefined && !rng.chance(item.chance)) continue;
-    next = fireEvent(next, getEvent(catalog, item.eventId), config);
+    const event = getEvent(catalog, item.eventId);
+    // A consequence whose situation no longer holds (e.g. the mandate ended) is dropped.
+    if (event.when && !evaluateCondition(event.when, next)) continue;
+    next = fireEvent(next, event, config);
     fired++;
   }
   next = {

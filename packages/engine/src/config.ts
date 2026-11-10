@@ -43,6 +43,8 @@ export interface ElectionConfig {
   scandalTag: string;
   /** Hidden scandal risk above this counts as one more active scandal (doc 09: opens the scandal). */
   scandalRiskThreshold: number;
+  /** Counter tag added on every lost election; content uses it to tell a defeat from a career not yet started. */
+  lossTag: string;
   polarizationRejection: { threshold: number; coef: number };
   noiseSigma: number;
   adversaryVariation: number;
@@ -211,6 +213,7 @@ export const defaultConfig: EngineConfig = {
     scandalPenalty: 4,
     scandalTag: "scandal_active",
     scandalRiskThreshold: 60,
+    lossTag: "election_lost",
     polarizationRejection: { threshold: 50, coef: 0.2 },
     noiseSigma: 6,
     adversaryVariation: 10,

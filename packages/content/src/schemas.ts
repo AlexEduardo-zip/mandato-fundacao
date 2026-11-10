@@ -95,6 +95,7 @@ export const eventSchema = z.strictObject({
   effects: z.array(effectSchema).optional(),
   choices: z.array(choiceSchema).optional(),
   scheduledOnly: z.boolean().optional(),
+  once: z.boolean().optional(),
   cooldownTurns: z.number().int().min(1).optional(),
 });
 export type ContentEvent = z.infer<typeof eventSchema>;

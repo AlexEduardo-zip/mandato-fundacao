@@ -41,10 +41,10 @@ export function applyEffect(
     return { ...state, world: { ...state.world, [effect.addWorld]: next } };
   }
   if ("addTag" in effect) {
-    const tags = {
-      ...player.tags,
-      [effect.addTag]: (player.tags[effect.addTag] ?? 0) + (effect.value ?? 1),
-    };
+    // Tags are counters: a negative value undoes marks but never goes below zero.
+    const value = (player.tags[effect.addTag] ?? 0) + (effect.value ?? 1);
+    const tags = { ...player.tags, [effect.addTag]: value };
+    if (value <= 0) delete tags[effect.addTag];
     return { ...state, player: { ...player, tags } };
   }
   if ("removeTag" in effect) {

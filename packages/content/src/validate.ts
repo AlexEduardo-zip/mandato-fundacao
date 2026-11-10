@@ -35,6 +35,9 @@ export interface ValidationOptions {
   expectedOrigins?: number;
   /** Minimum number of career events; also used to catch a missing file. */
   minEvents?: number;
+  /** Minimum events tagged `civil` and `carreira` (goal 6 of doc 08). */
+  minCivilEvents?: number;
+  minCareerEvents?: number;
 }
 
 export interface ValidationResult {
@@ -164,6 +167,15 @@ export function validateContent(
       errors.push(
         `events: expected at least ${options.minEvents} events, found ${events.data.length}`,
       );
+    }
+    for (const [tag, min] of [
+      ["civil", options.minCivilEvents],
+      ["carreira", options.minCareerEvents],
+    ] as const) {
+      const found = events.data.filter((e) => e.tags.includes(tag)).length;
+      if (min !== undefined && found < min) {
+        errors.push(`events: expected at least ${min} events tagged ${tag}, found ${found}`);
+      }
     }
     const anchorIds = anchors.success ? anchors.data.map((a) => a.id) : [];
     const ids = events.data.map((e) => e.id);

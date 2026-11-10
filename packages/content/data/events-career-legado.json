@@ -105,7 +105,8 @@
           }
         ]
       }
-    ]
+    ],
+    "once": true
   },
   {
     "id": "ev_car_instituto",
@@ -216,7 +217,8 @@
           }
         ]
       }
-    ]
+    ],
+    "once": true
   },
   {
     "id": "ev_car_lei_com_nome",
@@ -337,7 +339,8 @@
           }
         ]
       }
-    ]
+    ],
+    "once": true
   },
   {
     "id": "ev_car_arquivo_pessoal",
@@ -436,7 +439,8 @@
           }
         ]
       }
-    ]
+    ],
+    "once": true
   },
   {
     "id": "ev_car_homenagem_origem",
@@ -538,7 +542,8 @@
           }
         ]
       }
-    ]
+    ],
+    "once": true
   },
   {
     "id": "ev_car_biografia",
@@ -664,7 +669,8 @@
           }
         ]
       }
-    ]
+    ],
+    "once": true
   },
   {
     "id": "ev_car_escola_formacao",
@@ -756,7 +762,8 @@
           }
         ]
       }
-    ]
+    ],
+    "once": true
   },
   {
     "id": "ev_car_ultima_votacao",
@@ -855,7 +862,8 @@
           }
         ]
       }
-    ]
+    ],
+    "once": true
   },
   {
     "id": "ev_car_sucessao_padrinho",
@@ -1137,7 +1145,8 @@
           }
         ]
       }
-    ]
+    ],
+    "once": true
   },
   {
     "id": "ev_car_herdeiro",
@@ -1224,7 +1233,8 @@
           }
         ]
       }
-    ]
+    ],
+    "once": true
   },
   {
     "id": "ev_car_vice_ambicioso",
@@ -1561,7 +1571,8 @@
           }
         ]
       }
-    ]
+    ],
+    "once": true
   },
   {
     "id": "ev_car_pedido_desculpas",
@@ -1834,6 +1845,9 @@
             "op": ">=",
             "value": 45
           }
+        },
+        {
+          "hasTag": "election_lost"
         }
       ]
     },
@@ -1922,10 +1936,13 @@
         {
           "any": [
             {
+              "hasTag": "legacy_scandal"
+            },
+            {
+              "hasTag": "legacy_failure"
+            },
+            {
               "all": [
-                {
-                  "phase": "politica"
-                },
                 {
                   "not": {
                     "office": [
@@ -1937,14 +1954,11 @@
                       "presidente"
                     ]
                   }
+                },
+                {
+                  "hasTag": "election_lost"
                 }
               ]
-            },
-            {
-              "hasTag": "legacy_scandal"
-            },
-            {
-              "hasTag": "legacy_failure"
             }
           ]
         }
@@ -2032,7 +2046,8 @@
           }
         ]
       }
-    ]
+    ],
+    "once": true
   },
   {
     "id": "ev_car_reconciliacao_base",
@@ -2244,6 +2259,7 @@
           }
         ]
       }
-    ]
+    ],
+    "once": true
   }
 ]

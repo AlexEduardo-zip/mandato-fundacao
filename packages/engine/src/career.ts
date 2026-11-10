@@ -87,7 +87,11 @@ export function stand(
     result: first.result,
     state: withHeadline({ ...first.state, rng: news.rng }, news.text),
   };
-  if (!ran.result.won) return ran;
+  if (!ran.result.won) {
+    const tag = config.election.lossTag;
+    const tags = { ...ran.state.player.tags, [tag]: (ran.state.player.tags[tag] ?? 0) + 1 };
+    return { ...ran, state: { ...ran.state, player: { ...ran.state.player, tags } } };
+  }
 
   const { player } = ran.state;
   const sameOffice = player.office === office;

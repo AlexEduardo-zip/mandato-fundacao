@@ -103,7 +103,8 @@
           }
         ]
       }
-    ]
+    ],
+    "once": true
   },
   {
     "id": "ev_car_emenda_bairro",
@@ -319,7 +320,14 @@
     "status": "rascunho",
     "tags": ["carreira", "formacao", "padrinho", "lealdade"],
     "when": {
-      "phase": "politica"
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "office": ["vereador", "prefeito", "deputado", "senador", "governador", "presidente"]
+        }
+      ]
     },
     "scheduledOnly": true,
     "choices": [
@@ -542,6 +550,9 @@
           "not": {
             "office": ["vereador", "prefeito", "deputado", "senador", "governador", "presidente"]
           }
+        },
+        {
+          "hasTag": "election_lost"
         }
       ]
     },
@@ -717,7 +728,14 @@
     "status": "rascunho",
     "tags": ["carreira", "formacao", "promessa", "origem"],
     "when": {
-      "phase": "politica"
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "office": ["vereador", "prefeito", "deputado", "senador", "governador", "presidente"]
+        }
+      ]
     },
     "scheduledOnly": true,
     "choices": [
@@ -1532,7 +1550,14 @@
     "status": "rascunho",
     "tags": ["carreira", "ascensao", "financiamento", "concessao"],
     "when": {
-      "phase": "politica"
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "office": ["vereador", "prefeito", "deputado", "senador", "governador", "presidente"]
+        }
+      ]
     },
     "scheduledOnly": true,
     "choices": [
@@ -2018,7 +2043,8 @@
           }
         ]
       }
-    ]
+    ],
+    "once": true
   },
   {
     "id": "ev_car_relatoria",

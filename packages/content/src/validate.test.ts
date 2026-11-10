@@ -186,10 +186,10 @@ describe("career events of peak and crisis (E2-7)", () => {
     for (const e of crisis()) expect(JSON.stringify(e.when), e.id).toContain('"phase":"politica"');
   });
 
-  it("opens a scandal event when the hidden risk passes 60 (doc 09)", () => {
+  it("opens a scandal event when the hidden risk is above 60 (doc 09)", () => {
     const threshold = defaultConfig.election.scandalRiskThreshold;
     const gated = crisis().filter((e) =>
-      JSON.stringify(e.when).includes(`"attr":"scandalRisk","op":">=","value":${threshold}`),
+      JSON.stringify(e.when).includes(`"attr":"scandalRisk","op":">=","value":${threshold + 1}`),
     );
     expect(gated.length).toBeGreaterThan(0);
   });
@@ -266,6 +266,16 @@ describe("verdict texts (E2-9)", () => {
     expect(text).toContain("missing archetype estadista");
     expect(text).toContain("differs from doc 09");
     expect(text).toContain("description has 2 words");
+  });
+});
+
+describe("goal 6 counts", () => {
+  it("requires 28 civil and 60 career events", () => {
+    const options = { ...strict, minCivilEvents: 28, minCareerEvents: 60 };
+    expect(validateContent(real(), options).errors).toEqual([]);
+    const raw = clone(real());
+    raw.events = (raw.events as { tags: string[] }[]).filter((e) => !e.tags.includes("civil"));
+    expect(validateContent(raw, options).errors.join()).toContain("tagged civil");
   });
 });
 
