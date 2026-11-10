@@ -11,15 +11,16 @@ import { defaultConfig, replay } from "@mandato/engine";
 import { playGame } from "./game.js";
 import { createIO, scriptSource } from "./io.js";
 import { readScript } from "./script.js";
-import { DEFAULT_SAVE_PATH, readSave, writeSave } from "./storage.js";
+import { DEFAULT_SAVE_PATH, ensureCanStart, readSave, writeSave } from "./storage.js";
 import { strings } from "./strings.js";
 
 const HELP = `Uso: mandato [opções]
 
   --continue        retoma a partida do arquivo de save
   --save <arquivo>  arquivo de save (padrão: ${DEFAULT_SAVE_PATH})
-  --seed <texto>    seed da partida (padrão: gerada na hora)
+  --seed <texto>    seed da partida (vale mais que a do script; padrão: gerada na hora)
   --quick           modo rápido: pula a vida civil
+  --force           começa uma partida nova mesmo que o save já exista
   --script <json>   modo não interativo: lê as respostas de um arquivo
   --help            mostra esta ajuda
 `;
@@ -29,12 +30,19 @@ interface Args {
   save: string;
   seed?: string;
   quick: boolean;
+  force: boolean;
   script?: string;
   help: boolean;
 }
 
 function parseArgs(argv: string[]): Args {
-  const args: Args = { continue: false, save: DEFAULT_SAVE_PATH, quick: false, help: false };
+  const args: Args = {
+    continue: false,
+    save: DEFAULT_SAVE_PATH,
+    quick: false,
+    force: false,
+    help: false,
+  };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const value = () => {
@@ -44,6 +52,7 @@ function parseArgs(argv: string[]): Args {
     };
     if (a === "--continue") args.continue = true;
     else if (a === "--quick") args.quick = true;
+    else if (a === "--force") args.force = true;
     else if (a === "--help" || a === "-h") args.help = true;
     else if (a === "--save") args.save = value();
     else if (a === "--seed") args.seed = value();
@@ -59,6 +68,8 @@ async function main(): Promise<void> {
     process.stdout.write(HELP);
     return;
   }
+
+  if (!args.continue) ensureCanStart(args.save, args.force);
 
   const raw = loadRawContent();
   const catalog = toCatalog(raw.anchors, raw.events);

@@ -6,6 +6,7 @@ import {
   availableOrigins,
   candidacyOptions,
   checkDoor,
+  createCharacter as buildCreation,
   createSession,
   evaluate,
   getEvent,
@@ -106,6 +107,17 @@ async function createCharacter(opts: PlayOptions): Promise<CharacterInput> {
   return { originId, party, age, year, points, ...(opts.quick ? { quickStart: true } : {}) };
 }
 
+/** A scripted character goes through the same creation rules as the menus (doc 09). */
+function scriptCharacter(opts: PlayOptions): CharacterInput {
+  const character = opts.character as CharacterInput;
+  try {
+    buildCreation(opts.seed, character, opts.config);
+  } catch (e) {
+    throw new Error(`Personagem inválido no script: ${e instanceof Error ? e.message : String(e)}`);
+  }
+  return opts.quick ? { ...character, quickStart: true } : character;
+}
+
 function actionOptions(session: Session, opts: PlayOptions): Option[] {
   const { config, parties } = opts;
   const { state } = session;
@@ -169,7 +181,7 @@ export async function playGame(opts: PlayOptions): Promise<PlayResult> {
       io.print(strings.title);
       io.print(strings.subtitle);
       io.print(strings.seed(opts.seed));
-      const character = opts.character ?? (await createCharacter(opts));
+      const character = opts.character ? scriptCharacter(opts) : await createCharacter(opts);
       session = createSession(opts.seed, character, opts.contentVersion, config);
       opts.onSave?.(session.save);
     }

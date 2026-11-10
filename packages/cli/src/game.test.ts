@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { CONTENT_VERSION, loadRawContent, toCatalog, toTexts } from "@mandato/content";
@@ -13,7 +13,7 @@ import { describe, expect, it } from "vitest";
 import { playGame, type PlayOptions, type PlayResult } from "./game.js";
 import { createIO, resolveOption, scriptSource, type GameIO } from "./io.js";
 import { parseScript } from "./script.js";
-import { readSave, writeSave } from "./storage.js";
+import { ensureCanStart, readSave, writeSave } from "./storage.js";
 
 const raw = loadRawContent();
 const catalog = toCatalog(raw.anchors, raw.events);
@@ -112,6 +112,23 @@ describe("playGame", () => {
     expect(out).not.toContain("vida civil ━━");
   });
 
+  it("quick also applies to a scripted character", async () => {
+    const { out } = await run(everything, { quick: true });
+    expect(out).not.toContain("vida civil ━━");
+  });
+
+  it("rejects a scripted character that breaks the creation rules", async () => {
+    await expect(run(["*"], { character: { ...character, originId: "zzz" } })).rejects.toThrow(
+      /Personagem inválido/,
+    );
+    await expect(run(["*"], { character: { ...character, age: 5 } })).rejects.toThrow(
+      /Personagem inválido/,
+    );
+    await expect(
+      run(["*"], { character: { ...character, points: { oratory: 60 } } }),
+    ).rejects.toThrow(/Personagem inválido/);
+  });
+
   it("creates the character through the prompts", async () => {
     const answers = ["ori_sindicalista", "par_pdp", "30", "10", "10", "10", "10", ...everything];
     const { out, result, saves } = await run(answers, { character: null });
@@ -155,6 +172,15 @@ describe("script and save file", () => {
     });
     expect(() => parseScript('{"answers":"x"}')).toThrow(/answers/);
     expect(() => parseScript("[]")).toThrow(/objeto/);
+  });
+
+  it("refuses to overwrite an existing save unless forced", () => {
+    const dir = mkdtempSync(join(tmpdir(), "mandato-"));
+    const path = join(dir, "save.json");
+    expect(() => ensureCanStart(path, false)).not.toThrow();
+    writeFileSync(path, "{}");
+    expect(() => ensureCanStart(path, false)).toThrow(/Já existe/);
+    expect(() => ensureCanStart(path, true)).not.toThrow();
   });
 
   it("writes and reads a save", async () => {

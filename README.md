@@ -45,6 +45,7 @@ pnpm mandato                       # nova partida (cria o personagem pelos menus
 pnpm mandato --seed minha-seed     # mesma seed e mesmas escolhas, mesmo resultado
 pnpm mandato --quick               # modo rápido: pula a vida civil
 pnpm mandato --continue            # retoma de mandato-save.json
+pnpm mandato --force               # começa do zero mesmo com save existente
 pnpm mandato --script demo.json    # não interativo; ver abaixo
 ```
 
