@@ -1,0 +1,2249 @@
+[
+  {
+    "id": "ev_car_memorias",
+    "kind": "career",
+    "title": "Livro de memórias",
+    "text": "Uma editora quer publicar suas memórias e já tem até o título provisório, cheio de adjetivos. O revisor pergunta se pode contar aquele episódio da campanha de anos atrás, o que todo mundo conhece e ninguém confirma. O lançamento seria na livraria do aeroporto, com fila e autógrafo.",
+    "status": "rascunho",
+    "tags": ["carreira", "legado", "memorias", "midia"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "age": {
+            "op": ">=",
+            "value": 55
+          }
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "honesto",
+        "label": "Contar tudo, inclusive os erros",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O livro é elogiado pela franqueza e alguns ex-aliados param de ligar.",
+            "effects": [
+              {
+                "add": "integrity",
+                "value": 4
+              },
+              {
+                "add": "media",
+                "value": 4
+              },
+              {
+                "add": "capital",
+                "value": -3
+              },
+              {
+                "addTag": "legacy_work"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "elogio",
+        "label": "Fazer um livro de autoelogio",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Vende bem entre os convertidos e vira piada entre os demais.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 3
+              },
+              {
+                "add": "base",
+                "value": 2
+              },
+              {
+                "add": "integrity",
+                "value": -1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ghost",
+        "label": "Deixar um escritor-fantasma inventar à vontade",
+        "outcomes": [
+          {
+            "chance": 2,
+            "text": "O livro é uma aventura e nem você reconhece a história.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 4
+              },
+              {
+                "add": "integrity",
+                "value": -2
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "Um jornalista confere as datas e nada bate.",
+            "effects": [
+              {
+                "add": "media",
+                "value": -5
+              },
+              {
+                "add": "integrity",
+                "value": -3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_instituto",
+    "kind": "career",
+    "title": "Um instituto com o seu nome",
+    "text": "Assessores sugerem criar um instituto com o seu nome para guardar documentos, formar jovens e, discretamente, manter você relevante. Há empresas dispostas a doar e um prédio histórico disponível. O estatuto ainda está em branco, e é nele que mora a diferença entre um centro de estudos e um caixa paralelo.",
+    "status": "rascunho",
+    "tags": ["carreira", "legado", "instituto", "legado"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "age": {
+            "op": ">=",
+            "value": 55
+          }
+        },
+        {
+          "attr": "money",
+          "op": ">=",
+          "value": 25
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "transparente",
+        "label": "Instituto com contas públicas e conselho independente",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O instituto forma gente e recebe pesquisadores do país inteiro.",
+            "effects": [
+              {
+                "add": "money",
+                "value": -5
+              },
+              {
+                "add": "integrity",
+                "value": 3
+              },
+              {
+                "addTag": "legacy_work"
+              },
+              {
+                "addTag": "style_reformer"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "captar",
+        "label": "Instituto flexível para captar recursos",
+        "outcomes": [
+          {
+            "chance": 2,
+            "text": "Os recursos chegam em abundância.",
+            "effects": [
+              {
+                "add": "money",
+                "value": 7
+              },
+              {
+                "add": "capital",
+                "value": 3
+              },
+              {
+                "add": "scandalRisk",
+                "value": 6
+              },
+              {
+                "addTag": "style_pragmatic"
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "As doações chamam atenção de quem investiga.",
+            "effects": [
+              {
+                "add": "money",
+                "value": 4
+              },
+              {
+                "add": "scandalRisk",
+                "value": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "desistir",
+        "label": "Desistir da ideia",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Seus papéis ficam em caixas no porão de casa.",
+            "effects": [
+              {
+                "add": "money",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_lei_com_nome",
+    "kind": "career",
+    "title": "A lei que leva seu nome",
+    "text": "Um projeto seu, apresentado há anos e esquecido em alguma comissão, ganha nova vida depois de uma tragédia que comoveu o país. Se aprovado, a lei levará o seu nome nos livros de direito para sempre. Os líderes topam votar, desde que você aceite alguns acréscimos que nada têm a ver com o tema.",
+    "status": "rascunho",
+    "tags": ["carreira", "legado", "lei", "legado"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "office": ["deputado", "senador"]
+        },
+        {
+          "age": {
+            "op": ">=",
+            "value": 40
+          }
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "puro",
+        "label": "Defender o texto original sem acréscimos",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.3,
+              "terms": [
+                {
+                  "stat": "articulation",
+                  "coef": 0.4
+                },
+                {
+                  "stat": "capital",
+                  "coef": 0.3
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "A lei é aprovada limpa e vira referência.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": -5
+              },
+              {
+                "add": "media",
+                "value": 4
+              },
+              {
+                "addTag": "legacy_law",
+                "value": 2
+              },
+              {
+                "addTag": "style_reformer"
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.5,
+              "terms": [
+                {
+                  "stat": "capital",
+                  "coef": -0.4
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "O projeto volta para a gaveta.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": -4
+              },
+              {
+                "add": "integrity",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "acrescimos",
+        "label": "Aceitar os acréscimos para garantir a aprovação",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A lei passa com o seu nome e com artigos que você preferia não ter lido.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 3
+              },
+              {
+                "add": "integrity",
+                "value": -2
+              },
+              {
+                "add": "scandalRisk",
+                "value": 3
+              },
+              {
+                "addTag": "legacy_law"
+              },
+              {
+                "addTag": "style_pragmatic"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_arquivo_pessoal",
+    "kind": "career",
+    "title": "O arquivo pessoal",
+    "text": "Uma universidade pública quer receber o seu arquivo pessoal: cartas, agendas, discursos rabiscados e décadas de recortes de jornal. Os pesquisadores prometem tratamento cuidadoso. Sua família lembra que algumas caixas guardam bilhetes que talvez fosse melhor ninguém ler, pelo menos enquanto alguns personagens estiverem vivos.",
+    "status": "rascunho",
+    "tags": ["carreira", "legado", "arquivo", "legado"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "age": {
+            "op": ">=",
+            "value": 60
+          }
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "tudo",
+        "label": "Doar tudo, sem censura",
+        "outcomes": [
+          {
+            "chance": 2,
+            "text": "Teses de doutorado começam a citar você.",
+            "effects": [
+              {
+                "add": "integrity",
+                "value": 4
+              },
+              {
+                "add": "media",
+                "value": 2
+              },
+              {
+                "addTag": "legacy_work"
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "Um bilhete antigo vira notícia e constrange um aliado.",
+            "effects": [
+              {
+                "add": "integrity",
+                "value": 3
+              },
+              {
+                "add": "capital",
+                "value": -4
+              },
+              {
+                "addTag": "legacy_work"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "selecao",
+        "label": "Doar uma seleção cuidadosa",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O arquivo fica bonito e um pouco incompleto.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "queimar",
+        "label": "Queimar as caixas sensíveis",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A fumaça no quintal é notada pelos vizinhos.",
+            "effects": [
+              {
+                "add": "integrity",
+                "value": -3
+              },
+              {
+                "add": "scandalRisk",
+                "value": -3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_homenagem_origem",
+    "kind": "career",
+    "title": "Homenagem na origem",
+    "text": "A sua antiga categoria quer fazer uma homenagem: placa, discurso e almoço no lugar onde tudo começou. Há gente que lembra de você jovem, quando a pauta era outra e o terno era emprestado. Alguns dos homenageantes também querem aproveitar a ocasião para cobrar um ou dois compromissos antigos.",
+    "status": "rascunho",
+    "tags": ["carreira", "legado", "homenagem", "origem"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "age": {
+            "op": ">=",
+            "value": 50
+          }
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "ir",
+        "label": "Ir, ouvir as cobranças e responder uma a uma",
+        "outcomes": [
+          {
+            "chance": 2,
+            "text": "A tarde é longa, emocionada e cheia de abraços.",
+            "effects": [
+              {
+                "add": "base",
+                "value": 4
+              },
+              {
+                "add": "prestige",
+                "value": 3
+              },
+              {
+                "addTag": "origin_loyal"
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "As cobranças dominam o almoço e o discurso fica para depois.",
+            "effects": [
+              {
+                "add": "base",
+                "value": 1
+              },
+              {
+                "add": "resilience",
+                "value": 2
+              },
+              {
+                "addTag": "origin_loyal"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "discurso",
+        "label": "Fazer só o discurso e sair cedo",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A foto sai bonita e as cobranças ficam sem resposta.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 2
+              },
+              {
+                "add": "base",
+                "value": -2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "recusar",
+        "label": "Recusar por falta de agenda",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A placa é instalada sem você, e alguém pinta um bigode nela.",
+            "effects": [
+              {
+                "add": "base",
+                "value": -3
+              },
+              {
+                "addTag": "origin_betrayal"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_biografia",
+    "kind": "career",
+    "title": "Biografia não autorizada",
+    "text": "Um jornalista investigativo anuncia uma biografia não autorizada sobre a sua carreira. Ele entrevistou ex-assessores, adversários e até a sua professora do primário. Pede uma entrevista para ouvir o seu lado. Seus advogados sugerem pedir que o livro seja recolhido antes mesmo de ser lido.",
+    "status": "rascunho",
+    "tags": ["carreira", "legado", "biografia", "midia"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "age": {
+            "op": ">=",
+            "value": 50
+          }
+        },
+        {
+          "attr": "media",
+          "op": ">=",
+          "value": 35
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "colaborar",
+        "label": "Dar a entrevista e responder a tudo",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.5,
+              "terms": [
+                {
+                  "stat": "integrity",
+                  "coef": 0.4
+                },
+                {
+                  "stat": "scandalRisk",
+                  "coef": -0.4
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "O livro sai duro, mas justo.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 4
+              },
+              {
+                "add": "integrity",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.1,
+              "terms": [
+                {
+                  "stat": "scandalRisk",
+                  "coef": 0.5
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "O livro revela coisas que a entrevista não conseguiu explicar.",
+            "effects": [
+              {
+                "add": "media",
+                "value": -5
+              },
+              {
+                "add": "scandalRisk",
+                "value": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "censurar",
+        "label": "Pedir à Justiça que recolha o livro",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A tentativa de censura vira o melhor marketing do livro.",
+            "effects": [
+              {
+                "add": "media",
+                "value": -6
+              },
+              {
+                "add": "money",
+                "value": -4
+              },
+              {
+                "add": "integrity",
+                "value": -2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ignorar",
+        "label": "Ignorar e não comentar",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O livro vende o que tinha de vender e sai de cena.",
+            "effects": [
+              {
+                "add": "media",
+                "value": -1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_escola_formacao",
+    "kind": "career",
+    "title": "Escola de formação política",
+    "text": "Jovens militantes pedem que você ajude a montar uma escola de formação política: cursos à noite, apostilas e debates. Seria um jeito de passar adiante o que aprendeu, inclusive os erros. Alguns colegas de partido acham perda de tempo; outros temem que você forme concorrentes.",
+    "status": "rascunho",
+    "tags": ["carreira", "legado", "escola_politica", "juventude"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "age": {
+            "op": ">=",
+            "value": 45
+          }
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "ensinar",
+        "label": "Dar aulas pessoalmente",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Uma nova geração aprende com você e sobre você.",
+            "effects": [
+              {
+                "add": "prestige",
+                "value": 3
+              },
+              {
+                "add": "base",
+                "value": 2
+              },
+              {
+                "add": "capital",
+                "value": 2
+              },
+              {
+                "addTag": "legacy_work"
+              },
+              {
+                "addTag": "style_reformer"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "patrocinar",
+        "label": "Patrocinar e deixar outros ensinarem",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A escola funciona e leva seu nome na fachada.",
+            "effects": [
+              {
+                "add": "money",
+                "value": -3
+              },
+              {
+                "add": "media",
+                "value": 2
+              },
+              {
+                "addTag": "legacy_work"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "recusar",
+        "label": "Não ter tempo para isso agora",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A juventude procura outro padrinho.",
+            "effects": [
+              {
+                "add": "base",
+                "value": -1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_ultima_votacao",
+    "kind": "career",
+    "title": "O voto de consciência",
+    "text": "Uma votação divide o país e o seu partido fechou questão. Você discorda do mérito, e todos sabem disso. Com a idade e a carreira que tem, este pode ser o voto pelo qual será lembrado. O líder da bancada avisa, sem levantar a voz, que quem desobedecer perde as relatorias e o espaço na propaganda.",
+    "status": "rascunho",
+    "tags": ["carreira", "legado", "consciencia", "partido"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "office": ["vereador", "deputado", "senador"]
+        },
+        {
+          "age": {
+            "op": ">=",
+            "value": 55
+          }
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "consciencia",
+        "label": "Votar de acordo com a consciência",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O voto é lembrado por anos, inclusive pela direção do partido.",
+            "effects": [
+              {
+                "add": "integrity",
+                "value": 5
+              },
+              {
+                "add": "media",
+                "value": 3
+              },
+              {
+                "add": "capital",
+                "value": -6
+              },
+              {
+                "addTag": "legacy_law"
+              },
+              {
+                "addTag": "style_reformer"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "partido",
+        "label": "Seguir a orientação do partido",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A disciplina é recompensada e a consciência fica de plantão.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 4
+              },
+              {
+                "add": "integrity",
+                "value": -2
+              },
+              {
+                "addTag": "style_pragmatic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ausente",
+        "label": "Faltar à sessão",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Sua ausência é a única coisa que todos notam.",
+            "effects": [
+              {
+                "add": "media",
+                "value": -3
+              },
+              {
+                "add": "capital",
+                "value": -1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_sucessao_padrinho",
+    "kind": "career",
+    "title": "A herança do padrinho",
+    "text": "Seu antigo padrinho político se aposenta e deixa, além de saudades, uma máquina inteira: rádios, diretórios, cabos eleitorais e uma lista de favores a cobrar. O grupo dele quer que você assuma o comando. Quem conhece a máquina sabe que ela vem com engrenagens que rangem.",
+    "status": "rascunho",
+    "tags": ["carreira", "sucessao", "padrinho", "sucessao"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "hasTag": "padrinho"
+        }
+      ]
+    },
+    "weight": 3,
+    "choices": [
+      {
+        "id": "herdar",
+        "label": "Herdar a máquina inteira",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Você passa a ser o novo padrinho da região.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 8
+              },
+              {
+                "add": "money",
+                "value": 6
+              },
+              {
+                "add": "base",
+                "value": 4
+              },
+              {
+                "add": "scandalRisk",
+                "value": 6
+              },
+              {
+                "removeTag": "padrinho"
+              },
+              {
+                "addTag": "style_pragmatic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reformar",
+        "label": "Herdar e desmontar o que não presta",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.3,
+              "terms": [
+                {
+                  "stat": "articulation",
+                  "coef": 0.4
+                },
+                {
+                  "stat": "management",
+                  "coef": 0.3
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "A máquina fica menor e mais limpa.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 3
+              },
+              {
+                "add": "integrity",
+                "value": 3
+              },
+              {
+                "removeTag": "padrinho"
+              },
+              {
+                "addTag": "style_reformer"
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.5,
+              "terms": [
+                {
+                  "stat": "articulation",
+                  "coef": -0.4
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "Os velhos operadores se rebelam e levam metade da máquina.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": -4
+              },
+              {
+                "removeTag": "padrinho"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "recusar",
+        "label": "Recusar a herança",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A máquina vai para um rival e você fica com a independência.",
+            "effects": [
+              {
+                "add": "integrity",
+                "value": 3
+              },
+              {
+                "add": "capital",
+                "value": -3
+              },
+              {
+                "removeTag": "padrinho"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_escolher_sucessor",
+    "kind": "career",
+    "title": "Escolher o sucessor",
+    "text": "O seu mandato se aproxima do fim e o grupo precisa de um nome para a sucessão. Há o secretário técnico e leal, sem carisma; o aliado de outro partido, forte nas pesquisas e fraco na lealdade; e há alguém da sua família, que adoraria herdar o sobrenome e a cadeira.",
+    "status": "rascunho",
+    "tags": ["carreira", "sucessao", "sucessao", "executivo"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "office": ["prefeito", "governador", "presidente"]
+        },
+        {
+          "age": {
+            "op": ">=",
+            "value": 45
+          }
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "tecnico",
+        "label": "Apostar no secretário técnico",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.2,
+              "terms": [
+                {
+                  "stat": "base",
+                  "coef": 0.4
+                },
+                {
+                  "stat": "media",
+                  "coef": 0.2
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "O sucessor vence e mantém o seu programa.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 4
+              },
+              {
+                "addTag": "legacy_work"
+              },
+              {
+                "addTag": "style_technocrat"
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.6,
+              "terms": [
+                {
+                  "stat": "base",
+                  "coef": -0.4
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "Ele perde e o grupo se dispersa.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": -5
+              },
+              {
+                "addTag": "legacy_failure"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aliado",
+        "label": "Apoiar o aliado forte",
+        "outcomes": [
+          {
+            "chance": 2,
+            "text": "O aliado vence e devolve o favor com cargos.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 6
+              },
+              {
+                "addTag": "style_pragmatic"
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "O aliado vence e esquece você no dia seguinte.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": -3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "familia",
+        "label": "Lançar alguém da família",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A dinastia está fundada, e as piadas também.",
+            "effects": [
+              {
+                "add": "base",
+                "value": 3
+              },
+              {
+                "add": "integrity",
+                "value": -3
+              },
+              {
+                "add": "scandalRisk",
+                "value": 3
+              },
+              {
+                "addTag": "style_populist"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_herdeiro",
+    "kind": "career",
+    "title": "Um herdeiro na política",
+    "text": "Na mesa do jantar de domingo, alguém da família anuncia que quer ser candidato. Tem seu sobrenome, sua voz e nenhuma das suas cicatrizes. Os aliados já fazem contas sobre a força do nome. Você sabe o que a política faz com as pessoas e não tem certeza se quer isso para quem ama.",
+    "status": "rascunho",
+    "tags": ["carreira", "sucessao", "familia", "sucessao"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "age": {
+            "op": ">=",
+            "value": 55
+          }
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "apoiar",
+        "label": "Apoiar com toda a estrutura",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O sobrenome vira marca, para o bem e para o mal.",
+            "effects": [
+              {
+                "add": "base",
+                "value": 3
+              },
+              {
+                "add": "money",
+                "value": -4
+              },
+              {
+                "add": "capital",
+                "value": 2
+              },
+              {
+                "add": "scandalRisk",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aconselhar",
+        "label": "Aconselhar a começar por baixo, sem a sua máquina",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O herdeiro começa como vereador e aprende sozinho.",
+            "effects": [
+              {
+                "add": "integrity",
+                "value": 3
+              },
+              {
+                "add": "prestige",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "vetar",
+        "label": "Pedir que desista",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O jantar termina em silêncio.",
+            "effects": [
+              {
+                "add": "resilience",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_vice_ambicioso",
+    "kind": "career",
+    "title": "O vice ambicioso",
+    "text": "Seu vice dá entrevistas demais, aparece em eventos de que você não foi avisado e começou a usar a palavra 'continuidade' com um brilho estranho nos olhos. Os aliados comentam que ele já monta a própria equipe. Você precisa decidir se o trata como sucessor ou como ameaça.",
+    "status": "rascunho",
+    "tags": ["carreira", "sucessao", "vice", "sucessao"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "office": ["prefeito", "governador", "presidente"]
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "abracar",
+        "label": "Dar espaço e prepará-lo como sucessor",
+        "outcomes": [
+          {
+            "chance": 2,
+            "text": "O vice se torna aliado fiel e herdeiro natural.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 4
+              },
+              {
+                "add": "articulation",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "Com mais espaço, ele passa a ocupar o seu.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": -4
+              },
+              {
+                "add": "media",
+                "value": -2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "isolar",
+        "label": "Isolar o vice de todas as decisões",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O vice passa a almoçar com a oposição.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": -2
+              },
+              {
+                "add": "management",
+                "value": 2
+              },
+              {
+                "addWorld": "congressFragmentation",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "conversar",
+        "label": "Chamar para uma conversa franca",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.3,
+              "terms": [
+                {
+                  "stat": "articulation",
+                  "coef": 0.5
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "A conversa redefine os papéis com clareza.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.5,
+              "terms": [
+                {
+                  "stat": "articulation",
+                  "coef": -0.3
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "A conversa vaza, editada.",
+            "effects": [
+              {
+                "add": "media",
+                "value": -3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_racha_grupo",
+    "kind": "career",
+    "title": "Disputa pelo seu espólio",
+    "text": "Os seus principais aliados já brigam pelo que vem depois de você. Dois grupos disputam diretórios, cabos eleitorais e a sua bênção. Cada lado garante que só ele preserva o seu legado. Na reunião de domingo, as cadeiras foram arrumadas em duas fileiras, frente a frente, como numa audiência.",
+    "status": "rascunho",
+    "tags": ["carreira", "sucessao", "sucessao", "grupo"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "age": {
+            "op": ">=",
+            "value": 60
+          }
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "arbitrar",
+        "label": "Arbitrar e dividir o espólio",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.3,
+              "terms": [
+                {
+                  "stat": "articulation",
+                  "coef": 0.5
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "O grupo segue unido, ainda que desconfiado.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 4
+              },
+              {
+                "add": "articulation",
+                "value": 2
+              },
+              {
+                "addTag": "style_pragmatic"
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.5,
+              "terms": [
+                {
+                  "stat": "articulation",
+                  "coef": -0.4
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "A divisão agrada a ninguém.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": -5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "escolher",
+        "label": "Escolher um lado publicamente",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O lado escolhido vence e o outro funda um partido.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": -3
+              },
+              {
+                "add": "base",
+                "value": -2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "afastar",
+        "label": "Sair de cena e deixar que se resolvam",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A briga continua, mas sem o seu nome no meio.",
+            "effects": [
+              {
+                "add": "integrity",
+                "value": 2
+              },
+              {
+                "add": "capital",
+                "value": -4
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_passar_bastao",
+    "kind": "career",
+    "title": "Passar o bastão",
+    "text": "Um aliado jovem e talentoso pede o seu apoio para disputar a vaga que é sua há vários mandatos. Ele diz, com respeito e alguma impaciência, que chegou a hora de renovar. As pesquisas mostram que você ainda venceria. A pergunta é se deveria.",
+    "status": "rascunho",
+    "tags": ["carreira", "sucessao", "sucessao", "renovacao"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "office": ["vereador", "deputado", "senador"]
+        },
+        {
+          "age": {
+            "op": ">=",
+            "value": 58
+          }
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "ceder",
+        "label": "Ceder a vaga e apoiar o jovem",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O gesto é raro e todos falam dele.",
+            "effects": [
+              {
+                "add": "integrity",
+                "value": 4
+              },
+              {
+                "add": "media",
+                "value": 3
+              },
+              {
+                "add": "capital",
+                "value": 3
+              },
+              {
+                "addTag": "legacy_work"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "disputar",
+        "label": "Disputar mais um mandato",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Você continua, e o jovem passa a fazer oposição interna.",
+            "effects": [
+              {
+                "add": "ambition",
+                "value": 3
+              },
+              {
+                "add": "capital",
+                "value": -3
+              },
+              {
+                "add": "base",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "adiar",
+        "label": "Pedir mais um mandato de transição",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O jovem aceita, contando os dias.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": 1
+              },
+              {
+                "add": "articulation",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_pedido_desculpas",
+    "kind": "career",
+    "title": "Pedido público de desculpas",
+    "text": "Anos depois do escândalo que marcou a sua carreira, uma emissora oferece uma entrevista longa, sem cortes. A produtora avisa que a primeira pergunta será sobre aquele caso. Pedir desculpas pode encerrar o assunto ou reabri-lo. Não pedir mantém tudo como está, o que também não está bom.",
+    "status": "rascunho",
+    "tags": ["carreira", "reabilitacao", "reabilitacao", "escandalo"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "hasTag": "legacy_scandal"
+        }
+      ]
+    },
+    "weight": 2,
+    "choices": [
+      {
+        "id": "desculpas",
+        "label": "Pedir desculpas sem rodeios",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.4,
+              "terms": [
+                {
+                  "stat": "oratory",
+                  "coef": 0.3
+                },
+                {
+                  "stat": "integrity",
+                  "coef": 0.3
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "A sinceridade convence uma parte do país.",
+            "effects": [
+              {
+                "add": "integrity",
+                "value": 4
+              },
+              {
+                "add": "media",
+                "value": 4
+              },
+              {
+                "add": "scandalRisk",
+                "value": -5
+              },
+              {
+                "addTag": "legacy_scandal",
+                "value": -1
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.4,
+              "terms": [
+                {
+                  "stat": "integrity",
+                  "coef": -0.3
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "As desculpas soam calculadas.",
+            "effects": [
+              {
+                "add": "media",
+                "value": -3
+              },
+              {
+                "add": "integrity",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "vitima",
+        "label": "Dizer que foi vítima de perseguição",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Os fiéis aplaudem e os demais desligam a TV.",
+            "effects": [
+              {
+                "add": "base",
+                "value": 3
+              },
+              {
+                "add": "media",
+                "value": -3
+              },
+              {
+                "addWorld": "polarization",
+                "value": 2
+              },
+              {
+                "addTag": "style_populist"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "recusar",
+        "label": "Recusar a entrevista",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O caso continua sendo a primeira linha da sua biografia.",
+            "effects": [
+              {
+                "add": "media",
+                "value": -1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_absolvicao",
+    "kind": "career",
+    "title": "Absolvição",
+    "text": "Depois de anos de processo, a Justiça absolve você por falta de provas. A decisão sai numa sexta-feira à noite e ocupa um rodapé no noticiário, bem menor do que as manchetes da acusação. Seus advogados comemoram; seus adversários lembram que absolvição não é atestado de inocência.",
+    "status": "rascunho",
+    "tags": ["carreira", "reabilitacao", "reabilitacao", "justica"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "any": [
+            {
+              "hasTag": "scandal_active"
+            },
+            {
+              "hasTag": "legacy_scandal"
+            }
+          ]
+        }
+      ]
+    },
+    "weight": 2,
+    "choices": [
+      {
+        "id": "discreto",
+        "label": "Comemorar com discrição e voltar ao trabalho",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A volta é lenta, mas sólida.",
+            "effects": [
+              {
+                "add": "scandalRisk",
+                "value": -8
+              },
+              {
+                "add": "integrity",
+                "value": 2
+              },
+              {
+                "removeTag": "scandal_active"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "vitoria",
+        "label": "Fazer um ato público de desagravo",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O ato enche a praça e reacende a briga.",
+            "effects": [
+              {
+                "add": "scandalRisk",
+                "value": -6
+              },
+              {
+                "add": "base",
+                "value": 4
+              },
+              {
+                "add": "media",
+                "value": 2
+              },
+              {
+                "removeTag": "scandal_active"
+              },
+              {
+                "addWorld": "polarization",
+                "value": 2
+              },
+              {
+                "addTag": "style_populist"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "processar",
+        "label": "Processar quem acusou",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O processo arrasta o assunto por mais alguns anos.",
+            "effects": [
+              {
+                "add": "scandalRisk",
+                "value": -6
+              },
+              {
+                "add": "money",
+                "value": -4
+              },
+              {
+                "removeTag": "scandal_active"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_volta_por_cima",
+    "kind": "career",
+    "title": "A volta",
+    "text": "Depois de anos fora da disputa, alguns velhos apoiadores aparecem com uma proposta: voltar. As pesquisas dizem que o eleitor esqueceu metade dos seus defeitos e lembra de algumas das suas obras. Os adversários de antes estão cansados; os novos não sabem bem quem você é. Talvez seja vantagem.",
+    "status": "rascunho",
+    "tags": ["carreira", "reabilitacao", "volta", "reabilitacao"],
+    "when": {
+      "all": [
+        {
+          "all": [
+            {
+              "phase": "politica"
+            },
+            {
+              "not": {
+                "office": [
+                  "vereador",
+                  "prefeito",
+                  "deputado",
+                  "senador",
+                  "governador",
+                  "presidente"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "age": {
+            "op": ">=",
+            "value": 45
+          }
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "humilde",
+        "label": "Voltar com campanha humilde, de porta em porta",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Cada porta aberta é um voto reconquistado.",
+            "effects": [
+              {
+                "add": "base",
+                "value": 6
+              },
+              {
+                "add": "resilience",
+                "value": 3
+              },
+              {
+                "addTag": "origin_loyal"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "estrutura",
+        "label": "Voltar com estrutura e marqueteiro",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A campanha parece nova, embora o candidato não seja.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 5
+              },
+              {
+                "add": "money",
+                "value": -5
+              },
+              {
+                "add": "electoralStrategy",
+                "value": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aposentar",
+        "label": "Agradecer e recusar",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Os apoiadores vão embora, e você fica com o jardim.",
+            "effects": [
+              {
+                "add": "base",
+                "value": -3
+              },
+              {
+                "add": "integrity",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_trabalho_social",
+    "kind": "career",
+    "title": "Trabalho voluntário",
+    "text": "Uma organização que atende famílias em situação de rua convida você para coordenar um projeto. Não há câmeras, não há palanque e não há salário. Há muito trabalho e a chance de lembrar por que, um dia, você entrou na política. Seus assessores perguntam se dá para pelo menos postar uma foto.",
+    "status": "rascunho",
+    "tags": ["carreira", "reabilitacao", "voluntariado", "reabilitacao"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "any": [
+            {
+              "all": [
+                {
+                  "phase": "politica"
+                },
+                {
+                  "not": {
+                    "office": [
+                      "vereador",
+                      "prefeito",
+                      "deputado",
+                      "senador",
+                      "governador",
+                      "presidente"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "hasTag": "legacy_scandal"
+            },
+            {
+              "hasTag": "legacy_failure"
+            }
+          ]
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "anonimo",
+        "label": "Trabalhar sem divulgar",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Meses depois, alguém descobre e conta. Ninguém acredita, até verificar.",
+            "effects": [
+              {
+                "add": "integrity",
+                "value": 4
+              },
+              {
+                "add": "prestige",
+                "value": 4
+              },
+              {
+                "add": "base",
+                "value": 2
+              },
+              {
+                "addTag": "legacy_failure",
+                "value": -1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "foto",
+        "label": "Trabalhar e postar tudo",
+        "outcomes": [
+          {
+            "chance": 2,
+            "text": "As fotos rendem curtidas e algumas desconfianças.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 4
+              },
+              {
+                "add": "base",
+                "value": 2
+              },
+              {
+                "addTag": "style_populist"
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "Uma das famílias reclama de ser usada como cenário.",
+            "effects": [
+              {
+                "add": "media",
+                "value": -4
+              },
+              {
+                "add": "integrity",
+                "value": -2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "recusar",
+        "label": "Recusar o convite",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A agenda continua livre e o telefone, quieto.",
+            "effects": [
+              {
+                "add": "resilience",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_reconciliacao_base",
+    "kind": "career",
+    "title": "Reencontro com a base",
+    "text": "Os seus antigos companheiros de origem marcam uma assembleia e, para surpresa geral, convidam você. Muitos ainda se lembram das decisões em que você ficou do outro lado. A pauta é dura, a plateia está desconfiada e o microfone estará aberto para quem quiser falar depois de você.",
+    "status": "rascunho",
+    "tags": ["carreira", "reabilitacao", "origem", "reabilitacao"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "hasTag": "origin_betrayal"
+        }
+      ]
+    },
+    "weight": 2,
+    "choices": [
+      {
+        "id": "autocritica",
+        "label": "Fazer autocrítica e ouvir até o fim",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.4,
+              "terms": [
+                {
+                  "stat": "oratory",
+                  "coef": 0.3
+                },
+                {
+                  "stat": "integrity",
+                  "coef": 0.3
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "A plateia não perdoa tudo, mas volta a ouvir.",
+            "effects": [
+              {
+                "add": "base",
+                "value": 5
+              },
+              {
+                "addTag": "origin_loyal"
+              },
+              {
+                "addTag": "origin_betrayal",
+                "value": -1
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.4,
+              "terms": [
+                {
+                  "stat": "integrity",
+                  "coef": -0.3
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "As vaias abafam o discurso.",
+            "effects": [
+              {
+                "add": "base",
+                "value": -2
+              },
+              {
+                "add": "resilience",
+                "value": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "justificar",
+        "label": "Explicar que as escolhas eram necessárias",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "Alguns entendem; a maioria, não.",
+            "effects": [
+              {
+                "add": "base",
+                "value": -2
+              },
+              {
+                "add": "integrity",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "faltar",
+        "label": "Mandar uma carta e não ir",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A carta é lida em voz alta e recebida com silêncio.",
+            "effects": [
+              {
+                "add": "base",
+                "value": -3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_reconciliacao_rival",
+    "kind": "career",
+    "title": "O velho rival",
+    "text": "O seu maior rival político, com quem você trocou acusações durante décadas, pede um encontro discreto. Ele está doente, cansado e quer fazer as pazes antes de escrever as próprias memórias. Os militantes dos dois lados ficariam escandalizados. Os historiadores, encantados.",
+    "status": "rascunho",
+    "tags": ["carreira", "reabilitacao", "rival", "reabilitacao"],
+    "when": {
+      "all": [
+        {
+          "phase": "politica"
+        },
+        {
+          "age": {
+            "op": ">=",
+            "value": 60
+          }
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "publico",
+        "label": "Fazer as pazes em público",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A foto dos dois juntos vira símbolo de um tempo menos raivoso.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 5
+              },
+              {
+                "add": "integrity",
+                "value": 3
+              },
+              {
+                "add": "base",
+                "value": -2
+              },
+              {
+                "addTag": "legacy_work"
+              },
+              {
+                "addWorld": "polarization",
+                "value": -2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "privado",
+        "label": "Conversar em particular, sem foto",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A conversa fica entre os dois e na memória dos dois.",
+            "effects": [
+              {
+                "add": "resilience",
+                "value": 3
+              },
+              {
+                "add": "integrity",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "recusar",
+        "label": "Recusar o encontro",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A rivalidade continua, agora com um lado só.",
+            "effects": [
+              {
+                "add": "base",
+                "value": 2
+              },
+              {
+                "add": "integrity",
+                "value": -1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

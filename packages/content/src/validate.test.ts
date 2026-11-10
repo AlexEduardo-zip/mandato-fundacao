@@ -19,7 +19,7 @@ describe("real content", () => {
   it("passes validation with 17 anchors, 6 origins and the fictional parties", () => {
     const { errors, counts } = validateContent(real(), strict);
     expect(errors).toEqual([]);
-    expect(counts).toEqual({ anchors: 17, events: 69, origins: 6, parties: 6, blocs: 3 });
+    expect(counts).toEqual({ anchors: 17, events: 89, origins: 6, parties: 6, blocs: 3 });
   });
 
   it("keeps every item as a draft", () => {
@@ -186,6 +186,32 @@ describe("career events of peak and crisis (E2-7)", () => {
     for (const t of [defaultConfig.election.scandalTag, "legacy_scandal", "legacy_failure"]) {
       expect(text, t).toContain(`"addTag":"${t}"`);
     }
+    expect(text).toContain(`"removeTag":"${defaultConfig.election.scandalTag}"`);
+  });
+});
+
+describe("career events of legacy, succession and rehabilitation (E2-8)", () => {
+  type Ev = { id: string; tags: string[]; when?: unknown };
+  const stages = ["legado", "sucessao", "reabilitacao"];
+  const late = () =>
+    (real().events as Ev[]).filter(
+      (e) => e.tags.includes("carreira") && stages.some((s) => e.tags.includes(s)),
+    );
+
+  it("has at least 20 events covering the three themes, all for the political phase", () => {
+    expect(late().length).toBeGreaterThanOrEqual(20);
+    for (const s of stages)
+      expect(
+        late().some((e) => e.tags.includes(s)),
+        s,
+      ).toBe(true);
+    for (const e of late()) expect(JSON.stringify(e.when), e.id).toContain('"phase":"politica"');
+  });
+
+  it("rehabilitation can undo a scandal or a betrayal", () => {
+    const text = JSON.stringify(late().filter((e) => e.tags.includes("reabilitacao")));
+    expect(text).toContain('"addTag":"legacy_scandal","value":-1');
+    expect(text).toContain('"addTag":"origin_betrayal","value":-1');
     expect(text).toContain(`"removeTag":"${defaultConfig.election.scandalTag}"`);
   });
 });
