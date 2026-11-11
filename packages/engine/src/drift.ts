@@ -45,9 +45,20 @@ export function applyYearlyDrift(
     const resources = { ...next.player.resources };
     for (const id of RESOURCE_IDS) {
       const gain = held ? (drift.officeYield[id as keyof typeof drift.officeYield] ?? 0) : 0;
-      resources[id] = clamp(resources[id] + gain - (drift.resourceDecay[id] ?? 0), config);
+      resources[id] = clamp(resources[id] + gain, config);
     }
     next = { ...next, player: { ...next.player, resources } };
+  }
+  const { everyYears, amount } = drift.enemyFade;
+  if (player.phase === "politica" && player.year % everyYears === 0) {
+    const tags = { ...next.player.tags };
+    for (const tag of drift.exposure.enemyTags) {
+      if (tags[tag] === undefined) continue;
+      const left = tags[tag] - amount;
+      if (left > 0) tags[tag] = left;
+      else delete tags[tag];
+    }
+    next = { ...next, player: { ...next.player, tags } };
   }
   const world = { ...next.world };
   for (const key of WORLD_KEYS) {

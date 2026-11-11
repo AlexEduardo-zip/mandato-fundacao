@@ -31,7 +31,8 @@ export function eventWeight(
   if (typeof weight === "number") return weight;
   if (weight === undefined) return config.defaultEventWeight;
   return weight.reduce(
-    (acc, rule) => (!rule.when || evaluateCondition(rule.when, state) ? acc * rule.mult : acc),
+    (acc, rule) =>
+      !rule.when || evaluateCondition(rule.when, state, config) ? acc * rule.mult : acc,
     config.defaultEventWeight,
   );
 }
@@ -44,7 +45,7 @@ export function eligibleEvents(
 ): GameEvent[] {
   return catalog.events
     .filter((e) => e.kind === "career" && !e.scheduledOnly)
-    .filter((e) => !e.when || evaluateCondition(e.when, state))
+    .filter((e) => !e.when || evaluateCondition(e.when, state, config))
     .filter((e) => !(e.once && lastFiredYear(state, e.id) !== undefined))
     .filter((e) => !isOnCooldown(state, e, config))
     .filter((e) => eventWeight(e, state, config) > 0)

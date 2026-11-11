@@ -46,6 +46,31 @@ describe("hostile exposure and yearly drift", () => {
     expect(exposureOf(many)).toBe(exposureOf(capped));
   });
 
+  it("the dust settles: a politician without an office loses scandal risk each year", () => {
+    const s = makeState({ office: null });
+    const risky = {
+      ...s,
+      player: { ...s.player, hidden: { ...s.player.hidden, scandalRisk: 50 } },
+    };
+    expect(applyYearlyDrift(risky).player.hidden.scandalRisk).toBe(
+      50 - defaultConfig.drift.scandalDecay,
+    );
+  });
+
+  it("grudges fade with time, in the configured years only", () => {
+    const { everyYears, amount } = defaultConfig.drift.enemyFade;
+    const base = holder({ year: everyYears * 500 });
+    const withEnemies = (year: number) => ({
+      ...base,
+      player: { ...base.player, year, tags: { enemy_power: 2, enemy_media: 1 } },
+    });
+    const fading = applyYearlyDrift(withEnemies(everyYears * 500)).player.tags;
+    expect(fading.enemy_power).toBe(2 - amount);
+    expect(fading.enemy_media).toBeUndefined();
+    const other = applyYearlyDrift(withEnemies(everyYears * 500 + 1)).player.tags;
+    expect(other).toEqual({ enemy_power: 2, enemy_media: 1 });
+  });
+
   it("the risk never leaves 0..100 and the dust settles for the clean", () => {
     const clean = makeState({ office: null });
     expect(applyYearlyDrift(clean).player.hidden.scandalRisk).toBe(0);
@@ -109,15 +134,45 @@ describe("removal clears the mandate", () => {
 });
 
 describe("electionYear condition", () => {
-  it("holds in the election year of the player's office only", () => {
+  it("holds in an election year of an office the player can run for, never in other years", () => {
     const cond = { electionYear: true } as const;
     const ctx = (office: string, year: number) => {
       const s = makeState({ office, year });
-      return { player: s.player, world: s.world };
+      const rank = defaultConfig.offices[office]?.rank ?? 0;
+      return {
+        player: { ...s.player, career: { ...s.player.career, highestRank: rank } },
+        world: s.world,
+      };
     };
     expect(evaluateCondition(cond, ctx("deputado", 1994))).toBe(true);
-    expect(evaluateCondition(cond, ctx("deputado", 1992))).toBe(false);
     expect(evaluateCondition(cond, ctx("prefeito", 1992))).toBe(true);
+    expect(evaluateCondition(cond, ctx("deputado", 1993))).toBe(false);
     expect(evaluateCondition(cond, ctx("prefeito", 1993))).toBe(false);
+  });
+
+  it("counts the elections of offices the player can climb to", () => {
+    const s = makeState({ office: "prefeito", year: 1994 });
+    const mayor = {
+      player: { ...s.player, career: { ...s.player.career, highestRank: 2 } },
+      world: s.world,
+    };
+    expect(evaluateCondition({ electionYear: true }, mayor)).toBe(true);
+    expect(
+      evaluateCondition(
+        { electionYear: true },
+        { ...mayor, player: { ...mayor.player, year: 1993 } },
+      ),
+    ).toBe(false);
+  });
+
+  it("uses the config it is given", () => {
+    const s = makeState({ office: null, year: 1990 });
+    const ctx = { player: s.player, world: s.world };
+    expect(evaluateCondition({ electionYear: true }, ctx)).toBe(true);
+    const onlyMayor = {
+      ...defaultConfig,
+      career: { ...defaultConfig.career, entryOffices: ["prefeito"] },
+    };
+    expect(evaluateCondition({ electionYear: true }, ctx, onlyMayor)).toBe(false);
   });
 });

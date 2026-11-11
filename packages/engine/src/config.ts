@@ -125,8 +125,8 @@ export interface DriftConfig {
   officeYield: { capital: number; media: number };
   /** Each world index moves this far toward its starting value every year. */
   worldRegression: number;
-  /** Attention and goodwill fade: resources lost every year in politics. */
-  resourceDecay: Partial<Record<ResourceId, number>>;
+  /** Time heals: every `everyYears` years each enemy tag loses `amount` (grudges fade). */
+  enemyFade: { everyYears: number; amount: number };
 }
 
 export interface LifeEndConfig {
@@ -295,7 +295,7 @@ export const defaultConfig: EngineConfig = {
       loyalFidelity: 85,
       unfulfilledPerformance: 40,
       unfulfilledAmbition: 60,
-      styleConsistency: 42,
+      styleConsistency: 42.5,
     },
     peakTotal: 65,
   },
@@ -309,15 +309,15 @@ export const defaultConfig: EngineConfig = {
   drift: {
     scandalDecay: 2,
     exposure: {
-      perRank: 1.2,
+      perRank: 2,
       mediaPressure: { above: 50, coef: 0.1 },
       enemyTags: ["enemy_power", "enemy_media"],
-      perEnemy: 2,
+      perEnemy: 3.5,
       maxEnemies: 4,
     },
     officeYield: { capital: 1, media: 1 },
     worldRegression: 1,
-    resourceDecay: { base: 0, media: 0, money: 0, capital: 0 },
+    enemyFade: { everyYears: 4, amount: 1 },
   },
   civil: {
     maxTurns: 8,

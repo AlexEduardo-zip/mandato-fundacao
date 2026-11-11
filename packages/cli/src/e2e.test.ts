@@ -1,10 +1,12 @@
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { beforeAll, describe, expect, it } from "vitest";
+import { CONTENT_VERSION, loadRawContent, toCatalog, toTexts } from "@mandato/content";
+import { defaultConfig, parseSave, replay } from "@mandato/engine";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 const pkgDir = join(dirname(fileURLToPath(import.meta.url)), "..");
 const main = join(pkgDir, "dist", "main.js");
@@ -42,6 +44,8 @@ beforeAll(() => {
   if (built.status !== 0) throw new Error(`build failed:\n${built.stdout}${built.stderr}`);
 }, 120_000);
 
+afterAll(() => rmSync(dir, { recursive: true, force: true }));
+
 describe("CLI end to end (E5-3)", () => {
   it("plays a whole scripted game, deterministically, and leaves a replayable save", () => {
     const a = cli(["--script", scriptFile(everything), "--save", join(dir, "a.json")]);
@@ -55,6 +59,16 @@ describe("CLI end to end (E5-3)", () => {
       readFileSync(join(dir, "a.json"), "utf8"),
     );
     expect(saveOf(join(dir, "a.json")).decisions.length).toBeGreaterThan(20);
+
+    const raw = loadRawContent();
+    const config = { ...defaultConfig, texts: toTexts(raw.texts) };
+    const replayed = replay(
+      parseSave(readFileSync(join(dir, "a.json"), "utf8")),
+      toCatalog(raw.anchors, raw.events),
+      CONTENT_VERSION,
+      config,
+    );
+    expect(replayed.state.ended).not.toBeNull();
   });
 
   it("pauses when the answers run out and finishes the same game after --continue", () => {

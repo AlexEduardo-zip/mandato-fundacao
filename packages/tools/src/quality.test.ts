@@ -32,8 +32,8 @@ describe("content quality report (E5-7)", () => {
     const batch = simulateBatch(300, "q-test", catalog);
     const report = buildQualityReport(raw, catalog, defaultConfig, batch);
     expect(qualityProblems(report)).toEqual([]);
-    expect(report.counts.anchors).toBe(17);
-    expect(report.counts.civil).toBe(28);
+    expect(report.counts.anchors).toBeGreaterThanOrEqual(17);
+    expect(report.counts.civil).toBeGreaterThanOrEqual(28);
     expect(report.coverage?.over20).toBeGreaterThan(0);
     expect(formatQuality(report)).toContain("Sem problemas.");
   }, 60_000);

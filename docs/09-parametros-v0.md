@@ -59,14 +59,14 @@ Valores escolhidos por simulação em lote (`packages/engine/src/config.ts`); os
 |---|---|---|
 | Custo de cada eleição (ganha ou perde) | dinheiro −4, capital −2 | sem custo, recursos saturavam em 100 e quem joga bem chegava à presidência em 97% |
 | Cargo rende por ano | capital +1, mídia +1 | recompensa de manter o mandato |
-| Risco de escândalo por ano (política) | −2 de decaimento; + 1,2 por degrau do cargo; + 0,1 por ponto de pressão da mídia acima de 50; + 2 por inimigo (máx. 4) | atenção hostil de imprensa e de setores poderosos; sem isso a cassação ficava em 0% |
-| Inimigos | tags `enemy_power` e `enemy_media`, criadas por escolhas que contrariam interesses ou a imprensa e desfeitas por negociação | quem contraria poderosos vira alvo |
+| Risco de escândalo por ano (política) | −2 de decaimento; + 2 por degrau do cargo; + 0,1 por ponto de pressão da mídia acima de 50; + 3,5 por inimigo (máx. 4) | atenção hostil de imprensa e de setores poderosos; sem isso a cassação ficava em 0% |
+| Inimigos | tags `enemy_power` e `enemy_media`, criadas por escolhas que contrariam interesses ou a imprensa; desfeitas por negociação e também pelo tempo (−1 a cada 4 anos) | quem contraria poderosos vira alvo, mas rancor não dura para sempre |
 | Mundo | cada índice volta 1 ponto por ano ao valor inicial | evita saturação por âncoras |
 | Fidelidade à origem | 5 pontos por marca (antes 10); "Fiel às origens" a partir de 85 (antes 75) | passou de 60% dos finais |
-| Consistência de estilo para arquétipo | 42% das marcas de estilo (antes 60%) | "Sobrevivente" absorvia quase todos |
+| Consistência de estilo para arquétipo | 42,5% das marcas de estilo (antes 60%) | "Sobrevivente" absorvia quase todos |
 | Eventos de campanha (debate, vídeo falso, doação, coligação) | só em ano de eleição | condição `electionYear` |
 
-Metas (jogador aleatório): presidência 1% a 3%, nenhum arquétipo acima de 30%, queda (cassado ou caído em desgraça) 10% a 20%, entrada na política 85% a 95%, todo evento em 5% das partidas ou mais, 1 a 2 decisões por turno. O jogador competente (bot guloso, `simulate <n> <seed> competent`) é só um teto de referência: presidência entre 10% e 85%.
+Metas (jogador aleatório): presidência 1% a 3%, nenhum arquétipo acima de 30%, queda por escândalo (na prática, cassação; quem é cassado vira "Caído em desgraça") 10% a 20%, nenhuma origem acima do dobro da média no Congresso, entrada na política 85% a 95%, todo evento em 5% das partidas ou mais, 1 a 2 decisões por turno. O jogador competente (bot guloso, `simulate <n> <seed> competent`) é só um teto de referência: presidência entre 10% e 85% (hoje 64%).
 
 ## Decisões de produto (ex-perguntas em aberto)
 | Pergunta | Decisão |

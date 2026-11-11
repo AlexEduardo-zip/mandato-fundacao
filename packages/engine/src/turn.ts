@@ -40,7 +40,7 @@ export function fireEvent(
 function applyAnchors(state: GameState, catalog: Catalog, config: EngineConfig): GameState {
   const anchors = catalog.events
     .filter((e) => e.kind === "anchor" && e.anchorYear === state.player.year)
-    .filter((e) => !e.when || evaluateCondition(e.when, state))
+    .filter((e) => !e.when || evaluateCondition(e.when, state, config))
     .sort((a, b) => a.id.localeCompare(b.id));
   return anchors.slice(0, 1).reduce((acc, anchor) => fireEvent(acc, anchor, config), state);
 }
@@ -63,7 +63,7 @@ function runScheduled(
     if (item.chance !== undefined && !rng.chance(item.chance)) continue;
     const event = getEvent(catalog, item.eventId);
     // A consequence whose situation no longer holds (e.g. the mandate ended) is dropped.
-    if (event.when && !evaluateCondition(event.when, next)) continue;
+    if (event.when && !evaluateCondition(event.when, next, config)) continue;
     next = fireEvent(next, event, config);
     fired++;
   }

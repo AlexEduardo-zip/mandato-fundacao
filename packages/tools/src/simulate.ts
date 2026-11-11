@@ -313,6 +313,13 @@ export function balanceTargets(r: BatchReport): TargetCheck[] {
     ok: within(v, min, max),
   });
   const presidency = share(r.reachedOffice.presidente ?? 0);
+  const rates = Object.values(r.reachedCongress).map((o) =>
+    o.runs === 0 ? 0 : (100 * o.reached) / o.runs,
+  );
+  const congress = {
+    max: Math.max(0, ...rates),
+    mean: rates.length === 0 ? 0 : rates.reduce((a, b) => a + b, 0) / rates.length,
+  };
   const topArchetype = Object.entries(r.archetypes).sort((a, b) => b[1] - a[1])[0];
   const perYear = r.meanYears === 0 ? 0 : r.meanChoices / r.meanYears;
   const checks: TargetCheck[] = [
@@ -327,7 +334,17 @@ export function balanceTargets(r: BatchReport): TargetCheck[] {
             value: topArchetype ? `${topArchetype[0]} ${share(topArchetype[1]).toFixed(1)}%` : "-",
             ok: !topArchetype || share(topArchetype[1]) <= 30,
           },
-          check("Queda por escândalo (cassado ou caído em desgraça)", share(r.fell), 10, 20),
+          check(
+            'Queda por escândalo (cassado; quem cai vira "caído em desgraça")',
+            share(r.fell),
+            10,
+            20,
+          ),
+          {
+            name: "Nenhuma origem chega ao Congresso mais que o dobro da média",
+            value: `${congress.max.toFixed(1)}% (média ${congress.mean.toFixed(1)}%)`,
+            ok: congress.max <= 2 * congress.mean,
+          },
         ]
       : []),
     ...(r.policy === "random"
