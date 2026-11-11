@@ -1,3 +1,4 @@
+import { applyYearlyDrift } from "./drift.js";
 import { evaluateCondition } from "./conditions.js";
 import { defaultConfig, type EngineConfig } from "./config.js";
 import { expireMandate } from "./career.js";
@@ -101,7 +102,10 @@ export function endTurn(state: GameState, config: EngineConfig = defaultConfig):
   if (!state.turnOpen) throw new Error("no open turn");
   if (state.pending.length > 0) throw new Error("decisions still pending");
   const closed = trackDefeat(
-    closeCivilYear(expireMandate(checkRemoval(state, config), config), config),
+    closeCivilYear(
+      expireMandate(applyYearlyDrift(checkRemoval(state, config), config), config),
+      config,
+    ),
     config,
   );
   return checkForcedEnd(

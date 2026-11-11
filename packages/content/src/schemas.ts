@@ -24,6 +24,7 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
     z.strictObject({ age: z.strictObject({ op, value: z.number() }) }),
     z.strictObject({ yearBetween: z.tuple([z.number().int(), z.number().int()]) }),
     z.strictObject({ world: worldKey, op, value: z.number() }),
+    z.strictObject({ electionYear: z.literal(true) }),
   ]),
 ) as unknown as z.ZodType<Condition>;
 

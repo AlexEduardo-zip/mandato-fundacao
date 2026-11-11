@@ -32,7 +32,7 @@ describe("real content", () => {
   it("passes validation with 17 anchors, 6 origins and the fictional parties", () => {
     const { errors, counts } = validateContent(real(), strict);
     expect(errors).toEqual([]);
-    expect(counts).toEqual({ anchors: 17, events: 89, origins: 6, parties: 6, blocs: 3 });
+    expect(counts).toEqual({ anchors: 17, events: 95, origins: 6, parties: 6, blocs: 3 });
   });
 
   it("keeps every item as a draft", () => {
@@ -266,6 +266,42 @@ describe("verdict texts (E2-9)", () => {
     expect(text).toContain("missing archetype estadista");
     expect(text).toContain("differs from doc 09");
     expect(text).toContain("description has 2 words");
+  });
+});
+
+describe("pressure from the press and powerful interests (E5-1)", () => {
+  type Ev = { id: string; tags: string[]; when?: unknown };
+  const pressure = () =>
+    (real().events as Ev[]).filter(
+      (e) => e.tags.includes("carreira") && e.tags.includes("pressao"),
+    );
+  const text = () => JSON.stringify(real().events);
+
+  it("has events driven by hostile media, adversaries and powerful sectors", () => {
+    expect(pressure().length).toBeGreaterThanOrEqual(6);
+    for (const tag of ["pressao_midia", "pressao_poder", "dossie"]) {
+      expect(
+        pressure().some((e) => e.tags.includes(tag)),
+        tag,
+      ).toBe(true);
+    }
+    for (const e of pressure()) expect(JSON.stringify(e.when), e.id).toContain('"office"');
+  });
+
+  it("choices that cross interests make enemies, and some choices can end the feud", () => {
+    for (const tag of defaultConfig.drift.exposure.enemyTags) {
+      expect(text(), tag).toContain(`"addTag":"${tag}"`);
+      expect(text(), tag).toContain(`"addTag":"${tag}","value":-1`);
+    }
+  });
+
+  it("campaign events only happen in an election year", () => {
+    const events = real().events as { id: string; when: unknown }[];
+    for (const id of ["ev_car_debate_tv", "ev_car_deepfake"]) {
+      expect(JSON.stringify(events.find((e) => e.id === id)?.when), id).toContain(
+        '"electionYear":true',
+      );
+    }
   });
 });
 

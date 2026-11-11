@@ -52,6 +52,7 @@ export function checkRemoval(state: GameState, config: EngineConfig = defaultCon
     player: {
       ...player,
       office: null,
+      career: { ...player.career, termStartYear: null, consecutiveTerms: 0, parallel: [] },
       tags: {
         ...player.tags,
         [config.evaluation.tags.removed]: 1,

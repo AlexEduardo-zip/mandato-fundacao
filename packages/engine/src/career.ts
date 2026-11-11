@@ -81,7 +81,22 @@ export function stand(
 ): { state: GameState; result: ElectionResult } {
   const check = checkCandidacy(state, office, config);
   if (!check.ok) throw new Error(`cannot run for ${office}: ${check.reason}`);
-  const first = runElection(state, office, config);
+  const raced = runElection(state, office, config);
+  const { money, capital } = raced.state.player.resources;
+  const first = {
+    ...raced,
+    state: {
+      ...raced.state,
+      player: {
+        ...raced.state.player,
+        resources: {
+          ...raced.state.player.resources,
+          money: Math.max(config.statMin, money - config.election.cost.money),
+          capital: Math.max(config.statMin, capital - config.election.cost.capital),
+        },
+      },
+    },
+  };
   const news = electionHeadline(first.result, first.state.rng, config);
   const ran = {
     result: first.result,

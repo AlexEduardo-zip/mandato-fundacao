@@ -387,6 +387,9 @@
               },
               {
                 "removeTag": "padrinho"
+              },
+              {
+                "addTag": "enemy_power"
               }
             ]
           },
@@ -408,6 +411,9 @@
               },
               {
                 "removeTag": "padrinho"
+              },
+              {
+                "addTag": "enemy_power"
               }
             ]
           }
@@ -455,6 +461,9 @@
               },
               {
                 "addTag": "style_reformer"
+              },
+              {
+                "addTag": "enemy_power"
               }
             ]
           },
@@ -476,6 +485,9 @@
               },
               {
                 "addTag": "style_reformer"
+              },
+              {
+                "addTag": "enemy_power"
               }
             ]
           }
@@ -1259,6 +1271,9 @@
               {
                 "addWorld": "polarization",
                 "value": 1
+              },
+              {
+                "addTag": "enemy_media"
               }
             ]
           }
@@ -1282,6 +1297,9 @@
           "not": {
             "office": ["senador", "governador", "presidente"]
           }
+        },
+        {
+          "electionYear": true
         }
       ]
     },
@@ -1451,6 +1469,9 @@
         },
         {
           "office": ["vereador", "prefeito", "deputado"]
+        },
+        {
+          "electionYear": true
         }
       ]
     },
@@ -1613,6 +1634,9 @@
               },
               {
                 "addTag": "legacy_work"
+              },
+              {
+                "addTag": "enemy_power"
               }
             ]
           },
@@ -1630,6 +1654,9 @@
               },
               {
                 "addTag": "style_reformer"
+              },
+              {
+                "addTag": "enemy_power"
               }
             ]
           }
@@ -1653,6 +1680,9 @@
           "not": {
             "office": ["presidente"]
           }
+        },
+        {
+          "electionYear": true
         }
       ]
     },

@@ -1,3 +1,5 @@
+import { isElectionYear } from "./career.js";
+import { defaultConfig } from "./config.js";
 import { compare, getStat, isStatId } from "./stats.js";
 import { WORLD_KEYS, type Condition, type PlayerState, type WorldState } from "./types.js";
 
@@ -25,6 +27,10 @@ export function evaluateCondition(condition: Condition, ctx: ConditionContext): 
   }
   if ("office" in condition) return oneOf(condition.office, player.office);
   if ("phase" in condition) return player.phase === condition.phase;
+  if ("electionYear" in condition) {
+    const offices = player.office ? [player.office] : defaultConfig.career.entryOffices;
+    return offices.some((o) => isElectionYear(o, player.year));
+  }
   if ("origin" in condition) return oneOf(condition.origin, player.originId);
   if ("age" in condition) return compare(player.age, condition.age.op, condition.age.value);
   if ("yearBetween" in condition) {

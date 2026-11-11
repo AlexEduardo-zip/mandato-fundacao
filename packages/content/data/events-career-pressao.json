@@ -1,0 +1,1032 @@
+[
+  {
+    "id": "ev_car_dossie_anonimo",
+    "kind": "career",
+    "title": "Um dossiê sem remetente",
+    "text": "Uma pasta sem remetente chega a três redações no mesmo dia. Dentro, extratos, fotos de jantares e um resumo caprichado de tudo que você fez desde a primeira campanha. Ninguém sabe quem montou o dossiê, mas todo mundo parece saber por quê. O contador diz que metade é verdade; o advogado, que a outra metade também pode ser.",
+    "status": "rascunho",
+    "tags": ["carreira", "pressao", "dossie", "adversarios"],
+    "when": {
+      "all": [
+        {
+          "all": [
+            {
+              "phase": "politica"
+            },
+            {
+              "office": ["vereador", "prefeito", "deputado", "senador", "governador", "presidente"]
+            }
+          ]
+        },
+        {
+          "any": [
+            {
+              "any": [
+                {
+                  "hasTag": "enemy_power",
+                  "min": 1
+                },
+                {
+                  "hasTag": "enemy_media",
+                  "min": 1
+                }
+              ]
+            },
+            {
+              "world": "mediaPressure",
+              "op": ">=",
+              "value": 55
+            }
+          ]
+        }
+      ]
+    },
+    "weight": [
+      {
+        "mult": 1
+      },
+      {
+        "when": {
+          "hasTag": "enemy_power"
+        },
+        "mult": 2
+      },
+      {
+        "when": {
+          "world": "mediaPressure",
+          "op": ">=",
+          "value": 60
+        },
+        "mult": 2
+      }
+    ],
+    "choices": [
+      {
+        "id": "esclarecer",
+        "label": "Esclarecer cada ponto com documentos",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.4,
+              "terms": [
+                {
+                  "stat": "integrity",
+                  "coef": 0.3
+                },
+                {
+                  "stat": "media",
+                  "coef": 0.2
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "A transparência desmonta as insinuações, uma a uma.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 3
+              },
+              {
+                "add": "scandalRisk",
+                "value": 2
+              },
+              {
+                "addTag": "style_reformer"
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.5,
+              "terms": [
+                {
+                  "stat": "integrity",
+                  "coef": -0.3
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "Os documentos explicam metade, e a outra metade rende manchete.",
+            "effects": [
+              {
+                "add": "media",
+                "value": -3
+              },
+              {
+                "add": "scandalRisk",
+                "value": 7
+              },
+              {
+                "addTag": "style_reformer"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "investigar",
+        "label": "Mandar investigar quem plantou o dossiê",
+        "outcomes": [
+          {
+            "chance": 2,
+            "text": "A origem do dossiê aparece e vira notícia contra quem o plantou.",
+            "effects": [
+              {
+                "add": "money",
+                "value": -4
+              },
+              {
+                "add": "media",
+                "value": 4
+              },
+              {
+                "add": "scandalRisk",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "A investigação particular vaza e vira outro capítulo da história.",
+            "effects": [
+              {
+                "add": "money",
+                "value": -4
+              },
+              {
+                "add": "scandalRisk",
+                "value": 5
+              },
+              {
+                "add": "media",
+                "value": -2
+              },
+              {
+                "addTag": "enemy_power"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ignorar",
+        "label": "Ignorar e seguir a agenda",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O silêncio é lido como resposta, e a pauta cresce sozinha.",
+            "effects": [
+              {
+                "add": "scandalRisk",
+                "value": 5
+              },
+              {
+                "add": "media",
+                "value": -2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_campanha_midia",
+    "kind": "career",
+    "title": "Série de reportagens",
+    "text": "Um grupo de comunicação, dono de jornal, rádio e portal, resolve dedicar uma série de reportagens à sua trajetória. O tom é de investigação; o timing coincide com uma votação em que você contrariou os anunciantes do grupo. A redação jura independência. O departamento comercial, curiosamente, também jura.",
+    "status": "rascunho",
+    "tags": ["carreira", "pressao", "imprensa", "pressao_midia"],
+    "when": {
+      "all": [
+        {
+          "all": [
+            {
+              "phase": "politica"
+            },
+            {
+              "office": ["vereador", "prefeito", "deputado", "senador", "governador", "presidente"]
+            }
+          ]
+        },
+        {
+          "world": "mediaPressure",
+          "op": ">=",
+          "value": 55
+        }
+      ]
+    },
+    "weight": [
+      {
+        "mult": 1
+      },
+      {
+        "when": {
+          "world": "mediaPressure",
+          "op": ">=",
+          "value": 65
+        },
+        "mult": 2
+      },
+      {
+        "when": {
+          "hasTag": "enemy_media"
+        },
+        "mult": 2
+      }
+    ],
+    "choices": [
+      {
+        "id": "entrevistas",
+        "label": "Dar entrevistas e responder a tudo",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.4,
+              "terms": [
+                {
+                  "stat": "oratory",
+                  "coef": 0.4
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "Você aparece como alguém que não foge de pergunta.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 4
+              },
+              {
+                "add": "scandalRisk",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.5,
+              "terms": [
+                {
+                  "stat": "oratory",
+                  "coef": -0.3
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "Cada resposta vira uma nova manchete desfavorável.",
+            "effects": [
+              {
+                "add": "media",
+                "value": -4
+              },
+              {
+                "add": "scandalRisk",
+                "value": 6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "processar",
+        "label": "Acionar a Justiça contra o grupo",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O processo rende solidariedade de poucos e uma guerra declarada com o grupo.",
+            "effects": [
+              {
+                "add": "money",
+                "value": -5
+              },
+              {
+                "add": "scandalRisk",
+                "value": 4
+              },
+              {
+                "addTag": "enemy_media"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dono",
+        "label": "Procurar o dono do grupo para uma conversa reservada",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.3,
+              "terms": [
+                {
+                  "stat": "capital",
+                  "coef": 0.5
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "Uma trégua discreta baixa o tom das reportagens.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": -4
+              },
+              {
+                "add": "scandalRisk",
+                "value": -3
+              },
+              {
+                "addTag": "enemy_media",
+                "value": -1
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.5,
+              "terms": [
+                {
+                  "stat": "capital",
+                  "coef": -0.3
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "A conversa reservada vira a próxima reportagem.",
+            "effects": [
+              {
+                "add": "scandalRisk",
+                "value": 6
+              },
+              {
+                "add": "media",
+                "value": -3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_setor_contrariado",
+    "kind": "career",
+    "title": "O setor que perdeu",
+    "text": "O setor que perdeu dinheiro com a sua última decisão não ficou calado. Uma associação patronal contrata pesquisa, outdoors e um especialista em televisão para repetir, com voz grave, que você é um perigo para o emprego. A campanha não cita o seu nome, só a sua silhueta, o que não ajuda a processar ninguém.",
+    "status": "rascunho",
+    "tags": ["carreira", "pressao", "lobby", "pressao_poder"],
+    "when": {
+      "all": [
+        {
+          "all": [
+            {
+              "phase": "politica"
+            },
+            {
+              "office": ["vereador", "prefeito", "deputado", "senador", "governador", "presidente"]
+            }
+          ]
+        },
+        {
+          "hasTag": "enemy_power"
+        }
+      ]
+    },
+    "weight": 3,
+    "choices": [
+      {
+        "id": "dados",
+        "label": "Responder com dados e números do setor",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.3,
+              "terms": [
+                {
+                  "stat": "management",
+                  "coef": 0.5
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "Os números desmontam a campanha e viram assunto.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 4
+              },
+              {
+                "add": "management",
+                "value": 2
+              },
+              {
+                "add": "scandalRisk",
+                "value": 1
+              },
+              {
+                "addTag": "style_technocrat"
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.5,
+              "terms": [
+                {
+                  "stat": "management",
+                  "coef": -0.3
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "A guerra de números empata, e quem ouve só guarda a silhueta.",
+            "effects": [
+              {
+                "add": "scandalRisk",
+                "value": 4
+              },
+              {
+                "add": "media",
+                "value": -2
+              },
+              {
+                "addTag": "style_technocrat"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "negociar",
+        "label": "Abrir uma mesa de negociação com o setor",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.3,
+              "terms": [
+                {
+                  "stat": "articulation",
+                  "coef": 0.5
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "Um acordo suaviza a medida e desarma a campanha.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": -3
+              },
+              {
+                "add": "scandalRisk",
+                "value": -3
+              },
+              {
+                "addTag": "enemy_power",
+                "value": -1
+              },
+              {
+                "addTag": "style_pragmatic"
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.5,
+              "terms": [
+                {
+                  "stat": "articulation",
+                  "coef": -0.3
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "A mesa termina sem acordo e com vazamento.",
+            "effects": [
+              {
+                "add": "scandalRisk",
+                "value": 5
+              },
+              {
+                "add": "capital",
+                "value": -2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "enfrentar",
+        "label": "Enfrentar o setor em público",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A base gosta da briga, e o setor lembra de cada palavra.",
+            "effects": [
+              {
+                "add": "base",
+                "value": 4
+              },
+              {
+                "add": "media",
+                "value": 3
+              },
+              {
+                "add": "scandalRisk",
+                "value": 4
+              },
+              {
+                "addTag": "enemy_power"
+              },
+              {
+                "addTag": "style_populist"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_vazamento_audio",
+    "kind": "career",
+    "title": "Áudio recortado",
+    "text": "Uma conversa privada sua, gravada sabe-se lá por quem, vaza em pedaços. Ouvida inteira, é uma reunião sobre orçamento; ouvida em trechos de dez segundos, parece uma confissão. Os perfis que divulgam o áudio são novos, numerosos e estranhamente coordenados. Em vinte minutos, seu telefone para de funcionar de tanto tocar.",
+    "status": "rascunho",
+    "tags": ["carreira", "pressao", "vazamento", "pressao_midia"],
+    "when": {
+      "all": [
+        {
+          "all": [
+            {
+              "phase": "politica"
+            },
+            {
+              "office": ["vereador", "prefeito", "deputado", "senador", "governador", "presidente"]
+            }
+          ]
+        },
+        {
+          "attr": "media",
+          "op": ">=",
+          "value": 25
+        }
+      ]
+    },
+    "weight": [
+      {
+        "mult": 1
+      },
+      {
+        "when": {
+          "world": "mediaPressure",
+          "op": ">=",
+          "value": 60
+        },
+        "mult": 2
+      }
+    ],
+    "choices": [
+      {
+        "id": "integra",
+        "label": "Divulgar o áudio na íntegra",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.5,
+              "terms": [
+                {
+                  "stat": "integrity",
+                  "coef": 0.3
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "A íntegra desmonta a edição, e o episódio vira prova de armação.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 4
+              },
+              {
+                "add": "scandalRisk",
+                "value": -1
+              },
+              {
+                "addTag": "style_reformer"
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.4,
+              "terms": [
+                {
+                  "stat": "integrity",
+                  "coef": -0.3
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "A íntegra revela frases que você preferia não ver ao ar.",
+            "effects": [
+              {
+                "add": "media",
+                "value": -4
+              },
+              {
+                "add": "scandalRisk",
+                "value": 7
+              },
+              {
+                "addTag": "style_reformer"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "nota",
+        "label": "Soltar uma nota curta e mudar de assunto",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "O assunto some por dois dias e volta com mais força.",
+            "effects": [
+              {
+                "add": "scandalRisk",
+                "value": 4
+              },
+              {
+                "add": "media",
+                "value": -2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "quem",
+        "label": "Cobrar das autoridades quem gravou",
+        "outcomes": [
+          {
+            "chance": 2,
+            "text": "A cobrança desloca a pauta para quem espionou.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 3
+              },
+              {
+                "add": "scandalRisk",
+                "value": 2
+              },
+              {
+                "add": "capital",
+                "value": -2
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "Ninguém responde, e o áudio continua circulando.",
+            "effects": [
+              {
+                "add": "scandalRisk",
+                "value": 5
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_ataque_redes",
+    "kind": "career",
+    "title": "Ataque coordenado nas redes",
+    "text": "Numa manhã de terça, milhares de perfis passam a repetir a mesma frase sobre você, com as mesmas hashtags, o mesmo horário e os mesmos erros de português. A frase é falsa, mas ninguém sabe disso ainda. Seus assessores discutem se vale responder, e a sua mãe já perguntou por mensagem se aquilo é verdade.",
+    "status": "rascunho",
+    "tags": ["carreira", "pressao", "redes", "pressao_midia"],
+    "when": {
+      "all": [
+        {
+          "all": [
+            {
+              "phase": "politica"
+            },
+            {
+              "office": ["vereador", "prefeito", "deputado", "senador", "governador", "presidente"]
+            }
+          ]
+        },
+        {
+          "yearBetween": [2013, 2026]
+        }
+      ]
+    },
+    "weight": [
+      {
+        "mult": 1
+      },
+      {
+        "when": {
+          "world": "polarization",
+          "op": ">=",
+          "value": 60
+        },
+        "mult": 2
+      }
+    ],
+    "choices": [
+      {
+        "id": "plataforma",
+        "label": "Denunciar a rede de perfis às plataformas",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.3,
+              "terms": [
+                {
+                  "stat": "media",
+                  "coef": 0.4
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "A rede é derrubada e a derrubada vira notícia.",
+            "effects": [
+              {
+                "add": "media",
+                "value": 3
+              },
+              {
+                "add": "scandalRisk",
+                "value": -1
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.5,
+              "terms": [
+                {
+                  "stat": "media",
+                  "coef": -0.3
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "As plataformas demoram, e o assunto passa na frente.",
+            "effects": [
+              {
+                "add": "scandalRisk",
+                "value": 4
+              },
+              {
+                "add": "media",
+                "value": -2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "agencia",
+        "label": "Contratar uma agência para responder na mesma moeda",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A guerra de perfis esquenta, e ninguém sai limpo.",
+            "effects": [
+              {
+                "add": "money",
+                "value": -5
+              },
+              {
+                "add": "media",
+                "value": 2
+              },
+              {
+                "add": "scandalRisk",
+                "value": 5
+              },
+              {
+                "addWorld": "polarization",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ignorar",
+        "label": "Ignorar e esperar a onda passar",
+        "outcomes": [
+          {
+            "chance": 2,
+            "text": "A onda passa em dois dias.",
+            "effects": [
+              {
+                "add": "scandalRisk",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "A onda não passa, e vira tema de jornal.",
+            "effects": [
+              {
+                "add": "scandalRisk",
+                "value": 5
+              },
+              {
+                "add": "media",
+                "value": -3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev_car_fiscalizacao_seletiva",
+    "kind": "career",
+    "title": "Uma fiscalização oportuna",
+    "text": "Um órgão de controle que passou anos sem aparecer na sua cidade desembarca, de repente, com doze auditores e muita vontade. A pauta, dizem, é rotina. O momento, dizem os seus aliados, é cirúrgico. Os auditores pedem três anos de documentos, e um deles faz perguntas sobre aquele contrato do começo do mandato.",
+    "status": "rascunho",
+    "tags": ["carreira", "pressao", "fiscalizacao", "pressao_poder"],
+    "when": {
+      "all": [
+        {
+          "all": [
+            {
+              "phase": "politica"
+            },
+            {
+              "office": ["vereador", "prefeito", "deputado", "senador", "governador", "presidente"]
+            }
+          ]
+        },
+        {
+          "hasTag": "enemy_power"
+        },
+        {
+          "world": "oversight",
+          "op": ">=",
+          "value": 45
+        }
+      ]
+    },
+    "weight": 2,
+    "choices": [
+      {
+        "id": "colaborar",
+        "label": "Abrir tudo e colaborar com os auditores",
+        "outcomes": [
+          {
+            "chance": {
+              "base": 0.5,
+              "terms": [
+                {
+                  "stat": "integrity",
+                  "coef": 0.4
+                },
+                {
+                  "stat": "scandalRisk",
+                  "coef": -0.4
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "A fiscalização termina sem apontamentos relevantes.",
+            "effects": [
+              {
+                "add": "scandalRisk",
+                "value": -2
+              },
+              {
+                "add": "integrity",
+                "value": 2
+              },
+              {
+                "addTag": "style_reformer"
+              }
+            ]
+          },
+          {
+            "chance": {
+              "base": 0.1,
+              "terms": [
+                {
+                  "stat": "scandalRisk",
+                  "coef": 0.5
+                }
+              ],
+              "min": 0.1,
+              "max": 0.9
+            },
+            "text": "Os auditores encontram falhas que dão manchete.",
+            "effects": [
+              {
+                "add": "scandalRisk",
+                "value": 8
+              },
+              {
+                "add": "media",
+                "value": -4
+              },
+              {
+                "addTag": "style_reformer"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "judicializar",
+        "label": "Recorrer à Justiça para limitar o alcance",
+        "outcomes": [
+          {
+            "chance": 1,
+            "text": "A liminar sai, e a imprensa pergunta o que há para esconder.",
+            "effects": [
+              {
+                "add": "scandalRisk",
+                "value": 5
+              },
+              {
+                "add": "money",
+                "value": -4
+              },
+              {
+                "add": "media",
+                "value": -2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "padrinho",
+        "label": "Acionar um aliado influente para acalmar o órgão",
+        "outcomes": [
+          {
+            "chance": 2,
+            "text": "O órgão reduz o escopo, e a fatura política fica anotada.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": -5
+              },
+              {
+                "add": "scandalRisk",
+                "value": 1
+              },
+              {
+                "add": "integrity",
+                "value": -2
+              }
+            ]
+          },
+          {
+            "chance": 1,
+            "text": "O pedido vaza e vira prova de pressão.",
+            "effects": [
+              {
+                "add": "capital",
+                "value": -3
+              },
+              {
+                "add": "scandalRisk",
+                "value": 7
+              },
+              {
+                "add": "media",
+                "value": -4
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

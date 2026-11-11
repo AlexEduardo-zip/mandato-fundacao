@@ -190,6 +190,9 @@
               {
                 "addWorld": "economy",
                 "value": 3
+              },
+              {
+                "addTag": "enemy_power"
               }
             ]
           },
@@ -217,6 +220,9 @@
               },
               {
                 "addTag": "legacy_failure"
+              },
+              {
+                "addTag": "enemy_power"
               }
             ]
           }
@@ -462,6 +468,9 @@
               },
               {
                 "addTag": "style_technocrat"
+              },
+              {
+                "addTag": "enemy_power"
               }
             ]
           }
@@ -642,7 +651,7 @@
           "phase": "politica"
         },
         {
-          "office": ["governador", "presidente"]
+          "office": ["prefeito", "governador", "presidente"]
         }
       ]
     },
@@ -757,6 +766,9 @@
               {
                 "addWorld": "polarization",
                 "value": 3
+              },
+              {
+                "addTag": "enemy_power"
               }
             ]
           }
@@ -1086,6 +1098,9 @@
               },
               {
                 "addTag": "style_reformer"
+              },
+              {
+                "addTag": "enemy_power"
               }
             ]
           },
@@ -1100,6 +1115,9 @@
               {
                 "add": "capital",
                 "value": -4
+              },
+              {
+                "addTag": "enemy_power"
               }
             ]
           }
@@ -1174,6 +1192,9 @@
               },
               {
                 "removeTag": "scandal_active"
+              },
+              {
+                "addTag": "style_reformer"
               }
             ]
           },
@@ -1194,6 +1215,9 @@
               },
               {
                 "addTag": "legacy_scandal"
+              },
+              {
+                "addTag": "style_reformer"
               }
             ]
           }
@@ -1299,6 +1323,9 @@
               {
                 "addWorld": "polarization",
                 "value": 3
+              },
+              {
+                "addTag": "enemy_media"
               }
             ]
           }
@@ -1360,6 +1387,9 @@
               {
                 "add": "media",
                 "value": 2
+              },
+              {
+                "addTag": "style_reformer"
               }
             ]
           },
@@ -1387,6 +1417,9 @@
               },
               {
                 "addTag": "scandal_active"
+              },
+              {
+                "addTag": "style_reformer"
               }
             ]
           }
@@ -1872,10 +1905,13 @@
           "phase": "politica"
         },
         {
-          "yearBetween": [2018, 2026]
+          "yearBetween": [2016, 2026]
         },
         {
-          "office": ["deputado", "senador", "governador", "presidente"]
+          "office": ["vereador", "prefeito", "deputado", "senador", "governador", "presidente"]
+        },
+        {
+          "electionYear": true
         }
       ]
     },
@@ -1995,7 +2031,8 @@
           }
         ]
       }
-    ]
+    ],
+    "weight": 5
   },
   {
     "id": "ev_car_epidemia",
@@ -2226,6 +2263,9 @@
               {
                 "addWorld": "mood",
                 "value": -3
+              },
+              {
+                "addTag": "enemy_media"
               }
             ]
           }
@@ -2458,6 +2498,9 @@
               {
                 "add": "scandalRisk",
                 "value": -4
+              },
+              {
+                "addTag": "style_technocrat"
               }
             ]
           }
@@ -2545,7 +2588,7 @@
           "phase": "politica"
         },
         {
-          "office": ["governador", "presidente"]
+          "office": ["prefeito", "governador", "presidente"]
         },
         {
           "any": [

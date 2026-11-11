@@ -50,8 +50,8 @@ const sample: Record<ArchetypeId, GameState> = {
       tags: { origin_loyal: 1, legacy_law: 3, style_reformer: 2 },
     },
   ),
-  traiu_base: build({}, { tags: { origin_betrayal: 3 } }),
-  fiel_origens: build({}, { tags: { origin_loyal: 3 } }),
+  traiu_base: build({}, { tags: { origin_betrayal: 5 } }),
+  fiel_origens: build({}, { tags: { origin_loyal: 8 } }),
   promessa_nao_cumprida: build(
     { attributes: { ambition: 90 } },
     { races: [race("vereador", false), race("deputado", false)], rank: 1 },
@@ -155,7 +155,7 @@ describe("fidelity to the origin (E6-11)", () => {
 
   it("unkept promises to the category count against fidelity", () => {
     expect(fidelity({})).toBe(50);
-    expect(fidelity({ promessa_categoria: 2 })).toBe(30);
+    expect(fidelity({ promessa_categoria: 2 })).toBe(40);
     expect(fidelity({ promessa_categoria: 2, promessa_cumprida: 2 })).toBe(50);
     expect(fidelity({ promessa_categoria: 1, promessa_cumprida: 3 })).toBe(50);
   });
@@ -163,12 +163,12 @@ describe("fidelity to the origin (E6-11)", () => {
   it("a broken promise can turn Fiel into Traiu a base", () => {
     const loyal = build(
       {},
-      { tags: { origin_loyal: 3, promessa_categoria: 1, promessa_cumprida: 1 } },
+      { tags: { origin_loyal: 8, promessa_categoria: 1, promessa_cumprida: 1 } },
     );
     expect(evaluate(loyal).archetype).toBe("fiel_origens");
     const broken = build(
       {},
-      { tags: { origin_loyal: 1, origin_betrayal: 1, promessa_categoria: 3 } },
+      { tags: { origin_loyal: 1, origin_betrayal: 1, promessa_categoria: 6 } },
     );
     expect(evaluate(broken).archetype).toBe("traiu_base");
   });
@@ -232,7 +232,7 @@ describe("verdict", () => {
       ...defaultConfig,
       evaluation: {
         ...defaultConfig.evaluation,
-        archetype: { ...defaultConfig.evaluation.archetype, loyalFidelity: 60 },
+        archetype: { ...defaultConfig.evaluation.archetype, loyalFidelity: 50 },
       },
     };
     expect(chooseArchetype(s, dims, 0, cfg)).toBe("fiel_origens");

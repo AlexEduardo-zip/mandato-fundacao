@@ -94,7 +94,7 @@ Todo conteúdo nasce com `status: "rascunho"`; a revisão humana está na trilha
 ## E5 · Qualidade (M2)
 | ✔ | ID | História | Prior. | Tam. |
 |---|---|---|---|---|
-| [ ] | E5-1 | Balanceamento por simulação em lote até atingir as metas abaixo | P0 | L |
+| [x] | E5-1 | Balanceamento por simulação em lote até atingir as metas abaixo | P0 | L |
 | [ ] | E5-3 | e2e do CLI: partida completa por script, determinística | P1 | M |
 | [ ] | E5-7 | Relatório de qualidade do conteúdo (cobertura de eventos, textos fora do padrão, tags órfãs) | P1 | S |
 

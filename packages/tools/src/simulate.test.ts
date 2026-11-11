@@ -1,6 +1,6 @@
 import { loadRawContent, toCatalog } from "@mandato/content";
 import { describe, expect, it } from "vitest";
-import { formatReport, simulateBatch, simulateRun } from "./simulate.js";
+import { balanceTargets, formatReport, simulateBatch, simulateRun } from "./simulate.js";
 
 const catalog = (() => {
   const raw = loadRawContent();
@@ -61,5 +61,41 @@ describe("simulateBatch", () => {
     expect(text).toContain("Arquétipos:");
     expect(text).toContain("Chegada ao Congresso por origem:");
     expect(text).toContain("Eventos que nunca dispararam");
+  });
+});
+
+describe("balance (E5-1)", () => {
+  const random = simulateBatch(600, "bal-test", catalog);
+  const competent = simulateBatch(300, "bal-test", catalog, { policy: "competent" });
+  const share = (n: number | undefined, of: number) => (100 * (n ?? 0)) / of;
+
+  it("keeps the random player inside loose bands around the backlog goals", () => {
+    expect(share(random.enteredPolitics, 600)).toBeGreaterThan(80);
+    expect(share(random.enteredPolitics, 600)).toBeLessThan(98);
+    expect(share(random.fell, 600)).toBeGreaterThan(5);
+    expect(share(random.fell, 600)).toBeLessThan(30);
+    expect(share(random.reachedOffice.presidente, 600)).toBeLessThan(6);
+    const top = Math.max(...Object.values(random.archetypes));
+    expect(share(top, 600)).toBeLessThan(40);
+  });
+
+  it("a competent player does much better than a random one, without a guaranteed win", () => {
+    const random_ = share(random.reachedOffice.presidente, 600);
+    const skilled = share(competent.reachedOffice.presidente, 300);
+    expect(skilled).toBeGreaterThan(random_ * 5);
+    expect(skilled).toBeLessThan(95);
+  });
+
+  it("reports a pass or fail for every goal", () => {
+    const targets = balanceTargets(random);
+    expect(targets.length).toBeGreaterThanOrEqual(6);
+    for (const t of targets) expect(typeof t.ok).toBe("boolean");
+    expect(formatReport(random)).toContain("Metas de balanceamento");
+  });
+
+  it("counts decisions per run and stays deterministic", () => {
+    expect(random.meanChoices).toBeGreaterThan(10);
+    const again = simulateBatch(50, "det", catalog, { policy: "competent" });
+    expect(simulateBatch(50, "det", catalog, { policy: "competent" })).toEqual(again);
   });
 });

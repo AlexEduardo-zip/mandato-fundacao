@@ -98,7 +98,8 @@ type Condition =
   | { origin: OriginId | OriginId[] }
   | { age: { op: '>=' | '<='; value: number } }
   | { yearBetween: [number, number] }
-  | { world: keyof WorldState; op: string; value: number };
+  | { world: keyof WorldState; op: string; value: number }
+  | { electionYear: true };  // ano de eleição do cargo atual (ou de cargo de entrada, sem cargo)
 
 type Effect =
   | { add: AttrId | ResourceId; value: number }

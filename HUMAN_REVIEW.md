@@ -38,6 +38,10 @@ Tudo que o Claude não deve decidir sozinho entra aqui durante a Trilha A. Forma
 
 ## Balanceamento (metas não atingidas)
 
+- [ ] balanceamento · Meta do jogador competente · o bot guloso chega à presidência em cerca de 77% das partidas (meta adotada: 10% a 85%); o ideal para um humano habilidoso (por exemplo 15% a 30%) só dá para saber no playtest (H3-4/H3-5)
+- [ ] balanceamento · Arquétipos raros · com decisões aleatórias, Tecnocrata (0,1%), Reformador (1,4%) e Populista (2%) quase não aparecem; conferir se o conteúdo dá chance real a cada estilo ou ajustar as marcas de estilo
+- [ ] balanceamento · Equilíbrio entre origens · mantido "natural" por decisão sua: empresário chega ao Congresso bem menos (cerca de 54%) que sindicalista e líder comunitário (cerca de 75%); rever após playtest
+- [ ] conteúdo · 6 eventos de pressão (`events-career-pressao.json`: dossiê, série de reportagens, setor contrariado, áudio recortado, ataque nas redes, fiscalização) · retratam imprensa e "setores poderosos" como interessados em manchar o jogador; revisar se não soam como acusação a uma imprensa ou a um setor real e se mantêm o tom de sátira
 - [ ] balanceamento · Multiplicadores de conversão, bônus de atributo e recursos iniciais das 6 origens · valores provisórios, sem simulação em lote ainda
 
 ## Nome, domínio e publicação

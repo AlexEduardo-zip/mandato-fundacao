@@ -43,6 +43,8 @@ export interface ElectionConfig {
   scandalTag: string;
   /** Hidden scandal risk above this counts as one more active scandal (doc 09: opens the scandal). */
   scandalRiskThreshold: number;
+  /** Resources spent on every race, won or lost (campaigns are not free). */
+  cost: { money: number; capital: number };
   /** Counter tag added on every lost election; content uses it to tell a defeat from a career not yet started. */
   lossTag: string;
   polarizationRejection: { threshold: number; coef: number };
@@ -101,6 +103,30 @@ export interface CivilConfig {
   /** Door used by the quick start (skips the civil phase). */
   quickStartDoor: EntryDoorId;
   doors: Record<EntryDoorId, DoorConfig>;
+}
+
+/** Slow forces between events: hostile attention, office rewards and the world's inertia. */
+export interface DriftConfig {
+  /** Hidden scandal risk lost every year in politics (the dust settles). */
+  scandalDecay: number;
+  /**
+   * Hostile attention on an officeholder, added to the scandal risk each year: the visibility of
+   * the office, an aggressive press (media pressure above a threshold) and powerful enemies the
+   * player made along the way (counter tags).
+   */
+  exposure: {
+    perRank: number;
+    mediaPressure: { above: number; coef: number };
+    enemyTags: string[];
+    perEnemy: number;
+    maxEnemies: number;
+  };
+  /** Resources earned each year in office. */
+  officeYield: { capital: number; media: number };
+  /** Each world index moves this far toward its starting value every year. */
+  worldRegression: number;
+  /** Attention and goodwill fade: resources lost every year in politics. */
+  resourceDecay: Partial<Record<ResourceId, number>>;
 }
 
 export interface LifeEndConfig {
@@ -179,6 +205,7 @@ export interface EngineConfig {
   civil: CivilConfig;
   origins: Record<OriginId, OriginConfig>;
   lifeEnd: LifeEndConfig;
+  drift: DriftConfig;
   texts: GameTexts;
   offices: Record<OfficeId, OfficeConfig>;
 }
@@ -213,6 +240,7 @@ export const defaultConfig: EngineConfig = {
     scandalPenalty: 4,
     scandalTag: "scandal_active",
     scandalRiskThreshold: 60,
+    cost: { money: 4, capital: 2 },
     lossTag: "election_lost",
     polarizationRejection: { threshold: 50, coef: 0.2 },
     noiseSigma: 6,
@@ -254,7 +282,7 @@ export const defaultConfig: EngineConfig = {
       betrayalTag: "origin_betrayal",
       promiseTag: "promessa_categoria",
       keptTag: "promessa_cumprida",
-      step: 10,
+      step: 5,
     },
     tierMinimums: [0, 25, 45, 65, 82],
     tags: { removed: "cassado", retired: "aposentado" },
@@ -264,10 +292,10 @@ export const defaultConfig: EngineConfig = {
       statesmanTier: 3,
       statesmanReputation: 60,
       betrayedFidelity: 25,
-      loyalFidelity: 75,
+      loyalFidelity: 85,
       unfulfilledPerformance: 40,
       unfulfilledAmbition: 60,
-      styleConsistency: 60,
+      styleConsistency: 42,
     },
     peakTotal: 65,
   },
@@ -277,6 +305,19 @@ export const defaultConfig: EngineConfig = {
     removalScandal: 85,
     brokeResource: 10,
     brokeYearsToEnd: 4,
+  },
+  drift: {
+    scandalDecay: 2,
+    exposure: {
+      perRank: 1.2,
+      mediaPressure: { above: 50, coef: 0.1 },
+      enemyTags: ["enemy_power", "enemy_media"],
+      perEnemy: 2,
+      maxEnemies: 4,
+    },
+    officeYield: { capital: 1, media: 1 },
+    worldRegression: 1,
+    resourceDecay: { base: 0, media: 0, money: 0, capital: 0 },
   },
   civil: {
     maxTurns: 8,

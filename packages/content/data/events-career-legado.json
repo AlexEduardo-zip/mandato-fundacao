@@ -648,6 +648,9 @@
               {
                 "add": "integrity",
                 "value": -2
+              },
+              {
+                "addTag": "enemy_media"
               }
             ]
           }

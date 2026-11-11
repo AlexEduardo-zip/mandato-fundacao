@@ -130,7 +130,9 @@ export type Condition =
   | { origin: OriginId | OriginId[] }
   | { age: { op: Op; value: number } }
   | { yearBetween: [number, number] }
-  | { world: WorldKey; op: Op; value: number };
+  | { world: WorldKey; op: Op; value: number }
+  /** True in an election year of the player's office (any entry office while without one). */
+  | { electionYear: true };
 
 export type Effect =
   | { add: StatId; value: number }
