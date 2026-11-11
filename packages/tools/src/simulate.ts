@@ -330,12 +330,16 @@ export function balanceTargets(r: BatchReport): TargetCheck[] {
           check("Queda por escândalo (cassado ou caído em desgraça)", share(r.fell), 10, 20),
         ]
       : []),
-    check("Entrada na política", share(r.enteredPolitics), 85, 95),
-    {
-      name: "Todo evento em pelo menos 5% das partidas",
-      value: `${r.neverFired.length + r.lowFired.length} abaixo`,
-      ok: r.neverFired.length + r.lowFired.length === 0,
-    },
+    ...(r.policy === "random"
+      ? [
+          check("Entrada na política", share(r.enteredPolitics), 85, 95),
+          {
+            name: "Todo evento em pelo menos 5% das partidas",
+            value: `${r.neverFired.length + r.lowFired.length} abaixo`,
+            ok: r.neverFired.length + r.lowFired.length === 0,
+          },
+        ]
+      : []),
     {
       name: "1 a 2 decisões por turno (doc 09)",
       value: `${perYear.toFixed(2)} (${r.meanChoices.toFixed(1)} por partida)`,

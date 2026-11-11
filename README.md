@@ -24,18 +24,18 @@ O `CLAUDE.md` na raiz orienta o Claude Code durante a implementação.
 
 Trilha A em andamento (atualizado em 2026-11-10).
 
-| Goal (doc 08)                               | Situação                                                |
-| ------------------------------------------- | ------------------------------------------------------- |
-| 1 · Fundação (E0)                           | Concluído                                               |
-| 2 e 3 · Engine (E1-1 a E1-12)               | Concluído e revisado                                    |
-| 4 · Vida civil (E6)                         | Concluído, exceto E6-8 (efeitos das âncoras por origem) |
-| 5 · Conteúdo estrutural (E2-1 a E2-4)       | Concluído                                               |
-| 6 · Eventos (E2-5 a E2-10)                  | Concluído; revisão do épico pendente                    |
-| 7 · Cliente CLI (E3-0, E3-7, E3-11)         | Próximo                                                 |
-| 8 · Simulação e balanceamento (E5)          | E1-13 e E1-14 prontos; E5-1, E5-3 e E5-7 pendentes      |
-| 9 · Rejogabilidade (E4) e 8 origens (E6-10) | Pendente                                                |
+| Goal (doc 08)                               | Situação                                                                                  |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| 1 · Fundação (E0)                           | Concluído                                                                                 |
+| 2 e 3 · Engine (E1-1 a E1-12)               | Concluído e revisado                                                                      |
+| 4 · Vida civil (E6)                         | Concluído, exceto E6-8 (efeitos das âncoras por origem)                                   |
+| 5 · Conteúdo estrutural (E2-1 a E2-4)       | Concluído                                                                                 |
+| 6 · Eventos (E2-5 a E2-10)                  | Concluído; revisão do épico pendente                                                      |
+| 7 · Cliente CLI (E3-0, E3-7, E3-11)         | Próximo                                                                                   |
+| 8 · Simulação e balanceamento (E5)          | Concluído (metas atingidas com 10 mil partidas; ver HUMAN_REVIEW para o que ficou aberto) |
+| 9 · Rejogabilidade (E4) e 8 origens (E6-10) | Pendente                                                                                  |
 
-Conteúdo atual: 17 âncoras, 28 eventos civis, 61 de carreira, 6 origens, 6 partidos e os textos do veredito, todos em `rascunho`. Simulação em lote: `pnpm --filter @mandato/tools simulate 5000 <seed>`.
+Conteúdo atual: 17 âncoras, 28 eventos civis, 67 de carreira, 6 origens, 6 partidos e os textos do veredito, todos em `rascunho`. Simulação em lote: `pnpm --filter @mandato/tools simulate 5000 <seed> [random|competent]` (imprime as metas de balanceamento). Relatório de qualidade do conteúdo: `pnpm --filter @mandato/tools quality 1000`.
 
 ## Como jogar (terminal)
 

@@ -95,8 +95,8 @@ Todo conteúdo nasce com `status: "rascunho"`; a revisão humana está na trilha
 | ✔ | ID | História | Prior. | Tam. |
 |---|---|---|---|---|
 | [x] | E5-1 | Balanceamento por simulação em lote até atingir as metas abaixo | P0 | L |
-| [ ] | E5-3 | e2e do CLI: partida completa por script, determinística | P1 | M |
-| [ ] | E5-7 | Relatório de qualidade do conteúdo (cobertura de eventos, textos fora do padrão, tags órfãs) | P1 | S |
+| [x] | E5-3 | e2e do CLI: partida completa por script, determinística | P1 | M |
+| [x] | E5-7 | Relatório de qualidade do conteúdo (cobertura de eventos, textos fora do padrão, tags órfãs) | P1 | S |
 
 ### Metas de balanceamento (E5-1)
 - Chegar à presidência com decisões aleatórias: 1% a 3%.
